@@ -6,4 +6,4 @@ As such, some pages in this wiki might be written in Brazilian Portuguese. If yo
 
 ## Contents:
 
-* Manual do Desenvolvedor do Marvin (Marvin Developer Manual, in Portuguese).
+* [Manual do Desenvolvedor do Marvin](DevMan_ptBR) (Marvin Developer Manual, in Portuguese).
