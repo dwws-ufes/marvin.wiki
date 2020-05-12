@@ -19,6 +19,5 @@ Seu desenvolvimento é ligado a projetos de extensão universitária, iniciados 
 
 ## Contribuiram para este manual:
 
-* Luan Thome: @luanripax;
-* Vítor E. Silva Souza: @vitorsouza.
-
+* [Luan Thome](https://github.com/luanripax/);
+* [Vítor E. Silva Souza](https://github.com/vitorsouza).
