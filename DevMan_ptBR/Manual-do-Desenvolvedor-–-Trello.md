@@ -7,7 +7,7 @@ O Trello possui integração com o [Slack](Manual-do-Desenvolvedor-–-Slack), d
 O Marvin utiliza o Trello como ferramenta de gerência do projeto. Seguem abaixo instruções para fazer parte do Trello do Marvin:
 	
 1. Primeiramente, deve-se fazer o download do Trello, disponível tanto para desktop quanto para mobile, em seu site: https://trello.com/pt-BR/platforms. Caso você não queira fazer o download, é possível também acessar o Trello pelo navegador Web;
-2. Após ter feito o download e se cadastrado, assim como o [Slack](Manual-do-Desenvolvedor-–-Slack), é preciso obter um convite para participar do quadro do Marvin no Trello. Portanto, basta requisitar o acesso ao orientador do Marvin, informando o endereço de e-mail utilizado no cadastro.
+2. Após ter feito o download e se cadastrado, assim como o [Slack](Manual-do-Desenvolvedor-–-Slack), é preciso obter um convite para participar do quadro do Marvin no Trello. Portanto, basta requisitar o acesso ao coordenador do projeto, informando o endereço de e-mail utilizado no cadastro.
 
 Ao ter acesso ao quadro do Marvin, você verá uma tela parecida com a da figura abaixo.
 

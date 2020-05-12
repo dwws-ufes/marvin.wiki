@@ -5,7 +5,7 @@ O projeto Marvin utiliza o Slack como plataforma de comunicação direta, a part
 No Slack, discute-se a respeito de decisões sobre o projeto, datas de reuniões, dúvidas gerais, entre outros. Os diferentes canais de comunicação nos auxiliam em uma organização fluida. Sendo assim, seguem abaixo instruções para fazer parte do [canal Slack do Marvin](marvin-j1c1870.slack.com):
 	
 1. Em primeiro lugar, deve-se fazer o download do Slack, que pode ser obtido em seu site: https://slack.com/intl/pt-br/. Existe também a versão para celulares, podendo ser instalado a partir da Google Play/Apple Store;
-2. Após fazer a instalação do Slack, deve-se fazer um cadastro. Feito o cadastro, o orientador poderá enviar um convite para que você faça parte do grupo, portanto, basta comunicá-lo requisitando o convite e informando o endereço de e-mail utilizado no cadastro.
+2. Após fazer a instalação do Slack, deve-se fazer um cadastro. Feito o cadastro, o coordenador do projeto poderá enviar um convite para que você faça parte do grupo, portanto, basta comunicá-lo requisitando o convite e informando o endereço de e-mail utilizado no cadastro.
 
 Após acessar pela primeira vez, percebe-se que a plataforma é bem intuitiva. Os grupos e os participantes encontram-se do lado esquerdo, enquanto o chat acontece do lado direito, conforme a figura abaixo.
 
