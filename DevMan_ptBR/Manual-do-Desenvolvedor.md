@@ -6,14 +6,14 @@ Seu desenvolvimento é ligado a projetos de extensão universitária, iniciados 
 
 ## Sumário:
 
-* [Guia rápido para novos desenvolvedores](Manual-do-Desenvolvedor---Guia-Rápido)
-* [Gerência de projeto: Slack](Manual-do-Desenvolvedor---Slack)
-* [Gerência de projeto: Trello](Manual-do-Desenvolvedor---Trello)
-* [Gerência de projeto: Scrum](Manual-do-Desenvolvedor---Scrum)
-* [Instalação das ferramentas de desenvolvimento](Manual-do-Desenvolvedor---Instalação-de-Ferramentas-de-Desenvolvimento)
-* [Implementação: obtenção do código e execução do Marvin](Manual-do-Desenvolvedor---Obtenção-e-Execução-do-Código)
-* [Implementação: arquitetura e convenções de código](Manual-do-Desenvolvedor---Arquitetura-e-Convenções-de-Código)
-* [Implementação: como organizar seus testes](Manual-do-Desenvolvedor---Organização-dos-Testes)
+* [Guia rápido para novos desenvolvedores](Manual-do-Desenvolvedor-–-Guia-Rápido)
+* [Gerência de projeto: Slack](Manual-do-Desenvolvedor-–-Slack)
+* [Gerência de projeto: Trello](Manual-do-Desenvolvedor-–-Trello)
+* [Gerência de projeto: Scrum](Manual-do-Desenvolvedor-–-Scrum)
+* [Instalação das ferramentas de desenvolvimento](Manual-do-Desenvolvedor-–-Instalação-de-Ferramentas-de-Desenvolvimento)
+* [Implementação: obtenção do código e execução do Marvin](Manual-do-Desenvolvedor-–-Obtenção-e-Execução-do-Código)
+* [Implementação: arquitetura e convenções de código](Manual-do-Desenvolvedor-–-Arquitetura-e-Convenções-de-Código)
+* [Implementação: como organizar seus testes](Manual-do-Desenvolvedor-–-Organização-dos-Testes)
 
 ## Contribuiram para este manual:
 
