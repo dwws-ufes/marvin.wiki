@@ -1,5 +1,3 @@
-# Manual do Desenvolvedor do Marvin
-
 Bem-vindo ao Manual do Desenvolvedor do Marvin.
 
 O Marvin é um sistema de informação Web que agrega ferramentas que visam auxiliar em tarefas administrativas comuns no contexto de uma universidade, com base em nossa experiência no [DI/UFES](http://www.informatica.ufes.br).
@@ -8,7 +6,7 @@ Seu desenvolvimento é ligado a projetos de extensão universitária, iniciados 
 
 ## Sumário:
 
-* [Guia rápido para novos desenvolvedores](DevMan-Quick-Guide_ptBR)
+* [Guia rápido para novos desenvolvedores](Manual-do-Desenvolvedor-do-Marvin---Guia-Rápido)
 * [Gerência de projeto: Slack](DevMan-Management-Slack_ptBR)
 * [Gerência de projeto: Trello](DevMan-Management-Trello_ptBR)
 * [Gerência de projeto: Scrum](DevMan-Management-Scrum_ptBR)
