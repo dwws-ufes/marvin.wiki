@@ -1,5 +1,3 @@
-# Slack
-
 O [Slack](https://slack.com) é uma ferramenta de comunicação entre membros de uma equipe ou projeto, que organiza as conversas em canais e permite a integração com outras ferramentas muito utilizadas em projetos de desenvolvimento de software, como GitHub, Trello, etc.
 
 O projeto Marvin utiliza o Slack como plataforma de comunicação direta, a partir do canal `# projeto-siex-5232019` e também por meio de comunicação direta entre membros do projeto.
@@ -11,15 +9,15 @@ No Slack, discute-se a respeito de decisões sobre o projeto, datas de reuniões
 
 Após acessar pela primeira vez, percebe-se que a plataforma é bem intuitiva. Os grupos e os participantes encontram-se do lado esquerdo, enquanto o chat acontece do lado direito, conforme a figura abaixo.
 
-[[resources/images/DevMan-Management-Slack-Overview.png]]
+[[images/DevMan-Management-Slack-Overview.png]]
 
 Feito esses passos, você já estará apto a se comunicar com os participantes, clicando em seus nomes na parte esquerda da tela, ou ler/escrever em algum canal. Estes são os canais padrão do projeto Marvin:
 
-* `# bots`: canal utilizado pelos bots dos aplicativos conectados (ex.: [Trello](DevMan-Management-Trello_ptBR)) para enviar mensagens de atualização;
+* `# bots`: canal utilizado pelos bots dos aplicativos conectados (ex.: [Trello](Manual-do-Desenvolvedor---Trello)) para enviar mensagens de atualização;
 * `# estudos`: canal para discussões relativas a estudos das ferramentas e tecnologias envolvidas no projeto. Se tiver alguma dúvida com relação a algo que você esteja aprendendo no contexto do Marvin, use este canal para que algum colega que porventura saiba a resposta possa te ajudar;
 * `# projeto-siex-5232019`: canal oficial do [projeto de extensão 523/2019](https://projetos.ufes.br/#/projetos/523/informacoes), referente ao desenvolvimento do Marvin. Ou seja, use este canal para qualquer comunicação oficial do projeto, como as relacionadas às reuniões ou demais assuntos administrativos;
 * `# general` e `# random`: canais gerais, para conversar sobre qualquer coisa que não se encaixe nos demais canais, sendo o `# random` mais informal, podendo ser utilizado para socialização da equipe.
 
 Na sequência do manual, falaremos sobre o Trello, plataforma que possui integração com o Slack, facilitando a organização do projeto.
 
-:arrow_right: [Gerência de projeto: Trello](DevMan-Management-Trello_ptBR)
+:arrow_right: [Gerência de projeto: Trello](Manual-do-Desenvolvedor---Trello)
