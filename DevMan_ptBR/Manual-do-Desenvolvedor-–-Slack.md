@@ -14,7 +14,7 @@ Após acessar pela primeira vez, percebe-se que a plataforma é bem intuitiva. O
 Feito esses passos, você já estará apto a se comunicar com os participantes, clicando em seus nomes na parte esquerda da tela, ou ler/escrever em algum canal. Estes são os canais padrão do projeto Marvin:
 
 * `# bots`: canal utilizado pelos bots dos aplicativos conectados (ex.: [Trello](Manual-do-Desenvolvedor-–-Trello)) para enviar mensagens de atualização;
-* `# estudos`: canal para discussões relativas a estudos das ferramentas e tecnologias envolvidas no projeto. Se tiver alguma dúvida com relação a algo que você esteja aprendendo no contexto do Marvin, use este canal para que algum colega que porventura saiba a resposta possa te ajudar;
+* `# estudos`: canal para discussões relativas a estudos das ferramentas e tecnologias envolvidas no projeto. Se tiver alguma dúvida com relação a algo que você esteja aprendendo no contexto do Marvin, use este canal para que algum(a) colega que porventura saiba a resposta possa te ajudar;
 * `# projeto-siex-5232019`: canal oficial do [projeto de extensão 523/2019](https://projetos.ufes.br/#/projetos/523/informacoes), referente ao desenvolvimento do Marvin. Ou seja, use este canal para qualquer comunicação oficial do projeto, como as relacionadas às reuniões ou demais assuntos administrativos;
 * `# general` e `# random`: canais gerais, para conversar sobre qualquer coisa que não se encaixe nos demais canais, sendo o `# random` mais informal, podendo ser utilizado para socialização da equipe.
 

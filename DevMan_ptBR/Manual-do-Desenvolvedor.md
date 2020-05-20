@@ -6,7 +6,7 @@ Este manual é destinado a alunos(as), bolsistas e voluntários(as) que fazem pa
 
 ## Sumário:
 
-* [Guia rápido para novos desenvolvedores](Manual-do-Desenvolvedor-–-Guia-Rápido)
+* [Guia rápido para novos(as) desenvolvedores(as)](Manual-do-Desenvolvedor-–-Guia-Rápido)
 * [Gerência de projeto: Slack](Manual-do-Desenvolvedor-–-Slack)
 * [Gerência de projeto: Trello](Manual-do-Desenvolvedor-–-Trello)
 * [Gerência de projeto: Scrum](Manual-do-Desenvolvedor-–-Scrum)

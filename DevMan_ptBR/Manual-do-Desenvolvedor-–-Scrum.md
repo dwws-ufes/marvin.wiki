@@ -21,7 +21,7 @@ E os papéis do Scrum no Marvin são organizados da seguinte forma:
 
 * _Product Owner_ (**PO**): interpretado normalmente pelo coordenador do projeto. Porém, em caso de necessidade, pode ser delegado a outro membro da equipe (por exemplo, bolsista associado ao projeto de extensão);
 * _Scrum Master_ (**SM**): interpretado normalmente por um bolsista associado ao projeto de extensão. Porém, caso não haja um bolsista no projeto, pode ser delegado a outro membro da equipe ou ser assumido pelo coordenador do projeto;
-* Desenvolvedores: alunos ligados ao projeto por meio de seus projetos de Iniciação Científica, projetos de graduação, projeto de extensão ou qualquer outro vínculo ao Marvin.
+* **Desenvolvedores**: alunos(as), bolsistas e voluntários(as) ligados(as) ao projeto por meio de seus projetos de Iniciação Científica, projetos de graduação, projeto de extensão ou qualquer outro vínculo ao Marvin.
 
 
 ## Utilizando o Trello com Scrum
