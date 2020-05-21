@@ -11,6 +11,7 @@ Este manual é destinado a alunos(as), bolsistas e voluntários(as) que fazem pa
 * [Gerência de projeto: Trello](Manual-do-Desenvolvedor-–-Trello)
 * [Gerência de projeto: Scrum](Manual-do-Desenvolvedor-–-Scrum)
 * [Instalação das ferramentas de desenvolvimento](Manual-do-Desenvolvedor-–-Instalação-de-Ferramentas-de-Desenvolvimento)
+* [Exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler)
 * [Implementação: obtenção do código e execução do Marvin](Manual-do-Desenvolvedor-–-Obtenção-e-Execução-do-Código)
 * [Implementação: arquitetura e convenções de código](Manual-do-Desenvolvedor-–-Arquitetura-e-Convenções-de-Código)
 * [Implementação: como organizar seus testes](Manual-do-Desenvolvedor-–-Organização-dos-Testes)

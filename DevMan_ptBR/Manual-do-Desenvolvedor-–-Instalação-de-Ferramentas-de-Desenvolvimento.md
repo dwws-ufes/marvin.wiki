@@ -22,12 +22,16 @@ A desvantagem é que a instalação pode ser mais complicada, pois o que é disp
 * MacOS: usando o [Homebrew](https://brew.sh) (recomendado), você pode seguir os passos [deste tutorial para o OpenJDK 12](https://installvirtual.com/install-openjdk-12-on-mac-os-using-brew/), adaptando para a versão 14. Caso não tenha nem queira instalar o Homebrew, há um [outro tutorial](https://installvirtual.com/how-to-install-openjdk-13-on-mac/) para instalação manual;
 * Windows: uma [resposta no Stack Overflow](https://stackoverflow.com/a/52531093/361343) inclui os passos para instalação do OpenJDK em sua versão 11, que deve ser também adaptado para a versão 14.
 
+**Se você já tem um JDK instalado:** não tem problema ter vários JDKs instalados no mesmo computador. No Eclipse, por exemplo, é possível registrar todos os JDKs instalados e escolher qual deles quer usar em cada projeto. Instale o OpenJDK 14 para usar com o Marvin.
+
 
 ## Eclipse 2020-03
 
-O Eclipse é disponibilizado na forma de um instalador que permite a instalação de diversas versões da IDE (para Java, Java EE, C/C++, etc.). Selecione e instale a versão _Eclipse IDE for Enterprise Java Developers_.
+O Eclipse é disponibilizado na forma de um instalador que permite a instalação de diversas composições da IDE (para Java, Java EE, C/C++, etc.). Selecione e instale a composição _Eclipse IDE for Enterprise Java Developers_.
 
-Ao executá-lo a primeira vez, abra as preferências da IDE (_Eclipse > Preferences_ ou _Window > Preferences_) e abra a seção _Java > Installed JREs > Execution Environment_. Verifique se o ambiente de execução _JavaSE-14_ está na lista. Caso não esteja, será preciso instalar o [suporte ao Java 14 ao Eclipse 2020-03](https://marketplace.eclipse.org/content/java-14-support-eclipse-2020-03-415) a partir do Marketplace:
+**Se você já tem o Eclipse instalado:** se for outra versão, pode instalar também a versão 2020-03 e ter várias versões do Eclipse instaladas (basta que apontem para _workspaces_ diferentes quando executadas). Se for a versão 2020-03 mas não a composição _for Enterprise Java Developers_, basta ir ao _Eclipse Marketplace_ (como nas instruções abaixo), procurar por _Web Tools Platform_ e instalar este componente.
+
+Ao executar o Eclipse pela primeira vez, abra as preferências da IDE (_Eclipse > Preferences_ ou _Window > Preferences_) e abra a seção _Java > Installed JREs > Execution Environment_. Verifique se o ambiente de execução _JavaSE-14_ está na lista. Caso não esteja, será preciso instalar o [suporte ao Java 14 ao Eclipse 2020-03](https://marketplace.eclipse.org/content/java-14-support-eclipse-2020-03-415) a partir do Marketplace:
 
 1. No Eclipse, clique em _Help > Eclipse Marketplace_;
 2. Procure por _Java 14 Support for Eclipse 2020-03_;
@@ -42,14 +46,18 @@ Outra extensão que precisa ser instalada é a que vai permitir que o servidor d
 
 ## MySQL 8.0
 
-O servidor MySQL e o MySQL Workbench possuem assistente de instalação para Windows e MacOS. Estão disponíveis também para instalação no Ubuntu/Debian Linux via [repositório APT](https://linuxhint.com/install_mysql_workbench_ubuntu/).
+O servidor MySQL e o MySQL Workbench possuem assistente de instalação para Windows e MacOS. Estão disponíveis também para instalação no Ubuntu/Debian Linux via [repositório APT](https://linuxhint.com/install_mysql_workbench_ubuntu/). Já o driver MySQL (Connector/J) pode ser obtido apenas como um arquivo compactado (escolha a opção _Platform Independent_) e descompactado em alguma pasta do seu computador.
 
-Já o driver MySQL (Connector/J) pode ser obtido apenas como um arquivo compactado (escolha a opção _Platform Independent_) e descompactado em alguma pasta do seu computador.
+**Se você já tem o MySQL instalado:** muito provavelmente o Marvin irá funcionar com outras versões do servidor MySQL e as instruções que envolvam o MySQL Workbench neste manual podem ser adaptadas, fique à vontade para testar. Caso resolve atualizar o MySQL em sua máquina, recomenda-se antes exportar (`mysqldump`) todas as suas bases de dados. No MacOS, por exemplo, ao instalar uma versão nova do servidor ele deixa de acessar os bancos de dados da versão antiga (ainda ficam no disco, mas não são facilmente recuperáveis, é mais fácil fazer backup antes).
 
 
 ## WildFly 19.1
 
-O WildFly em si é obtido num arquivo compactado (`.zip` ou `.tar.gz`) e precisa apenas ser descompactado. Sugere-se apenas (quase que por superstição) que o caminho desta pasta não possua espaços ou caracteres acentuados. Em seguida, podemos já integrá-lo ao Eclipse para poder executá-lo:
+O WildFly em si é obtido num arquivo compactado (`.zip` ou `.tar.gz`) e precisa apenas ser descompactado. Sugere-se apenas (quase que por superstição) que o caminho desta pasta não possua espaços ou caracteres acentuados. 
+
+**Se você já tem o WildFly instalado:** ainda que o Marvin funcione em versões anteriores do WildFly, recomenda-se usar a versão homologada. É possível ter vários servidores WildFly instalados na máquina e integrados ao Eclipse (vide instruções abaixo). Ao obter o Marvin dentro do Eclipse, associe-o ao WildFly 19.
+
+Em seguida, podemos já integrá-lo ao Eclipse para poder executá-lo:
 
 1. No Eclipse, abra a visão _Servers_ (se não estiver visível, clique em _Window > Show View_ e procure por ela);
 
@@ -108,6 +116,6 @@ INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-3) WFLYJCA00
 
 (Se estiver curioso porque o log reporta que o driver do MySQL não é compatível com JDBC, leia [este post no Stack Overflow](https://stackoverflow.com/questions/15991364/jboss-deploying-non-jdbc-compliant-driver-class-com-mysql-jdbc-driver). Não se preocupe que ainda assim vai funcionar.)
 
-Instalados (e configurados) o JDK, o Eclipse, o MySQL e o WildFly, já é possível obter o código do Marvin e executá-lo em sua máquina local, conforme as instruções que falaremos na sequência.
+Instalados (e configurados) o JDK, o Eclipse, o MySQL e o WildFly, já é possível obter o código do Marvin e executá-lo em sua máquina local. No entanto, sugerimos antes disso a realização de um exercício para que você possa se familiarizar com o JButler, uma biblioteca de componentes usada pelo Marvin. Veja na sequência.
 
-:arrow_right: [Implementação: obtenção do código e execução do Marvin](Manual-do-Desenvolvedor-–-Obtenção-e-Execução-do-Código)
+:arrow_right: [Exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler)

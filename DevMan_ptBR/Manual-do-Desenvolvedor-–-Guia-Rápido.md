@@ -6,5 +6,9 @@ Listamos abaixo os passos que devem ser seguidos por desenvolvedores(as) que aca
 
 3. [Aprenda sobre o Scrum e como ele é usado no projeto](Manual-do-Desenvolvedor-–-Scrum), para poder interagir corretamente com os demais membros, utilizando o Trello seguindo as diretrizes estabelecidas para aplicação do Scrum no Marvin;
 
-4. (Em construção...)
+4. [Instale as ferramentas de desenvolvimento](Manual-do-Desenvolvedor-–-Instalação-de-Ferramentas-de-Desenvolvimento), para poder obter o código do Marvin, executá-lo em sua máquina e posteriormente contribuir com seu código;
+
+5. Antes de obter o Marvin, porém, recomendamos que você faça um [exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler), que é uma biblioteca de componentes utilizada pelo Marvin e que também define a arquitetura geral do sistema;
+
+6. (Em construção)
 
