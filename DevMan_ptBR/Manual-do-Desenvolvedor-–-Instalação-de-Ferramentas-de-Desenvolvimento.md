@@ -48,7 +48,7 @@ Outra extensão que precisa ser instalada é a que vai permitir que o servidor d
 
 O servidor MySQL e o MySQL Workbench possuem assistente de instalação para Windows e MacOS. Estão disponíveis também para instalação no Ubuntu/Debian Linux via [repositório APT](https://linuxhint.com/install_mysql_workbench_ubuntu/). Já o driver MySQL (Connector/J) pode ser obtido apenas como um arquivo compactado (escolha a opção _Platform Independent_) e descompactado em alguma pasta do seu computador.
 
-**Se você já tem o MySQL instalado:** muito provavelmente o Marvin irá funcionar com outras versões do servidor MySQL e as instruções que envolvam o MySQL Workbench neste manual podem ser adaptadas, fique à vontade para testar. Caso resolve atualizar o MySQL em sua máquina, recomenda-se antes exportar (`mysqldump`) todas as suas bases de dados. No MacOS, por exemplo, ao instalar uma versão nova do servidor ele deixa de acessar os bancos de dados da versão antiga (ainda ficam no disco, mas não são facilmente recuperáveis, é mais fácil fazer backup antes).
+**Se você já tem o MySQL instalado:** muito provavelmente o Marvin irá funcionar com outras versões do servidor MySQL e as instruções que envolvam o MySQL Workbench neste manual podem ser adaptadas, fique à vontade para testar. Caso resolva atualizar o MySQL em sua máquina, recomenda-se antes exportar (`mysqldump`) todas as suas bases de dados. No MacOS, por exemplo, ao instalar uma versão nova do servidor ele deixa de acessar os bancos de dados da versão antiga (ainda ficam no disco, mas não são facilmente recuperáveis, é mais fácil fazer backup antes).
 
 
 ## WildFly 19.1
@@ -116,6 +116,6 @@ INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-3) WFLYJCA00
 
 (Se estiver curioso porque o log reporta que o driver do MySQL não é compatível com JDBC, leia [este post no Stack Overflow](https://stackoverflow.com/questions/15991364/jboss-deploying-non-jdbc-compliant-driver-class-com-mysql-jdbc-driver). Não se preocupe que ainda assim vai funcionar.)
 
-Instalados (e configurados) o JDK, o Eclipse, o MySQL e o WildFly, já é possível obter o código do Marvin e executá-lo em sua máquina local. No entanto, sugerimos antes disso a realização de um exercício para que você possa se familiarizar com o JButler, uma biblioteca de componentes usada pelo Marvin. Veja na sequência.
+Instalados (e configurados) o JDK, o Eclipse, o MySQL e o WildFly, já é possível obter o código do Marvin e executá-lo em sua máquina local. No entanto, sugerimos antes disso a realização de um exercício para que você possa se familiarizar com o JButler, uma biblioteca de componentes usada pelo Marvin, bem como a arquitetura proposta e as tecnologias Java EE utilizadas. Veja na sequência.
 
 :arrow_right: [Exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler)
