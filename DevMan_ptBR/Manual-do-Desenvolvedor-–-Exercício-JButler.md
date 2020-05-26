@@ -17,7 +17,7 @@ Feitas todas as explicações necessárias, siga para o tutorial utilizando o li
 
 Algumas instruções do tutorial naturalmente devem ser adaptadas por conta de possíveis versões diferentes de ferramentas utilizadas. Ainda assim, talvez as instruções do tutorial não surtam o resultado esperado. Caso isso aconteça, entre em contato com o coordenador do projeto, para que sejam incluídas formas de contornar o problema:
 
-* **Após os ajustes no projeto recém-criado, alguns erros continuam:** na [parte 1](https://github.com/dwws-ufes/jbutler/wiki/Tutorial01), após o projeto ser criado o tutorial elenca 10 instruções de ajuste para atualizar as tecnologias e resolver eventuais erros, porém alguns errors persistem após o último passo. Abra a visão _Markers_, selecione os erros e apague-os (basta usar a tecla _Delete_ ou clicar com o botão direito e selecionar _Delete_) e continuar o tutorial normalmente.
+* **Após os ajustes no projeto recém-criado, alguns erros continuam:** na [parte 1](https://github.com/dwws-ufes/jbutler/wiki/Tutorial01), após o projeto ser criado o tutorial elenca 10 instruções de ajuste para atualizar as tecnologias e resolver eventuais erros, porém alguns errors persistem após o último passo. Abra a visão _Markers_, selecione os erros e apague-os (basta usar a tecla _Delete_ ou clicar com o botão direito e selecionar _Delete_). Em seguida, continue o tutorial normalmente.
 
 
 :arrow_lower_right: Após a conclusão do tutorial, retorne para o manual para seguirmos, finalmente, para a obtenção do código do Marvin e execução em sua máquina.
