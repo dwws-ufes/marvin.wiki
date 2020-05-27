@@ -9,7 +9,7 @@ Além da conta GitHub, você precisará do [software git](https://git-scm.com) i
 
 A configuração do Git pode ser feita de dentro do Eclipse, abrindo as configurações da IDE (_Eclipse > Preferences_ ou _Window > Preferences_) e selecionando a opção _Team > Git > Configuration_. Nesta tela, escolha a aba _User Settings_. Para o Marvin, o importante é que você configure seu nome e seu e-mail, preferencialmente usando o mesmo e-mail da sua conta GitHub. Caso você já tenha configurado o git na sua máquina antes, as informações já vão aparecer nesta tela. Caso não estejam aparecendo, clique em _Add Entry_ e adicione estas informações, utilizando como chaves (_Key_), respectivamente, `user.name` e `user.email`. A figura abaixo mostra um exemplo da configuração pronta (não se preocupe com os outros dados, apenas nome e e-mail são suficientes):
 
-[[images/DevMan-Implementation-Get-the-Code-git-Configuration.png]]
+[[images/Obtencao-e-Execucao-do-Codigo-git-config.png]]
 
 Para concluir, é preciso criar uma chave SSH na sua máquina e cadastrá-la no GitHub, para que o servidor te reconheça quando você usar o git para fazer o _download_ do projeto (`git clone`), bem como obter (`git pull`) e enviar (`git push`) código para o GitHub. O GitHub possui [documentação extensa](https://help.github.com/en/github/authenticating-to-github/about-ssh) sobre o uso de SSH para autenticação. Em resumo, o que você precisa fazer é:
 
