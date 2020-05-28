@@ -133,7 +133,7 @@ O Marvin é capaz de criar as tabelas do banco de dados automaticamente, mas par
 
 [[images/Obtencao-e-Execucao-do-Codigo-marvin-login.png]]
 
-Fique à vontade para explorar o Marvin e utilizar as funcionalidades existentes. Lembre-se, no entanto, que algumas funcionalidades, como o cadastro de novos acadêmicos, envia e-mails para as pessoas, portanto cuidado ao usar o e-mail de outras pessoas nos cadastros!
+Fique à vontade para explorar o Marvin e utilizar as funcionalidades existentes. Lembre-se, no entanto, que algumas funcionalidades, como o cadastro de novos acadêmicos, envia e-mails para as pessoas, portanto cuidado ao usar o e-mail de outras pessoas nos cadastros! Lembre-se também que o Marvin é um projeto em desenvolvimento e, portanto, pode ter algumas [questões (issues)](https://github.com/dwws-ufes/marvin/issues) em aberto.
 
 A partir de agora você pode adicionar e modificar código no Marvin. Porém, antes de fazê-lo, continue lendo este manual para aprender sobre a arquitetura do sistema, convenções de código, fluxo do controle de versão (criação de ramos para desenvolvimento colaborativo organizado), escrita de testes, etc.
 
