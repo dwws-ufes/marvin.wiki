@@ -50,7 +50,9 @@ Ao concluir a importação, abra a visão _Markers_ para ver se há problemas. M
 
 * _Faceted Project Problem > Target runtime ... is not defined_: se este erro aparecer é porque o projeto está configurado para usar um servidor WildFly diferente do configurado na sua máquina. Para corrigir, clique com o botão direito no projeto e escolha _Properties_, vá até a seção _Targeted Runtimes_ e escolha a [versão correta do WildFly instalado e configurado]((Manual-do-Desenvolvedor-–-Instalação-de-Ferramentas-de-Desenvolvimento). Aproveite e abra também a seção _Server_ e selecione seu servidor WildFly também ali (não é necessário, mas já adianta). Clique _Apply and Close_ e aguarde o Eclipse recompilar o projeto.
 
-Se no seu caso houver outros erros não listados acima, entre em contato com o coordenador do projeto. Caso não existam mais erros (:x:) no projeto (pode ter _warnings_ -- :warning: -- sem problema), você pode executá-lo no WildFly, porém vai precisar criar o banco de dados, como veremos a seguir.
+Se no seu caso ainda houver outros erros não listados acima, tente clicar no menu _Project > Clean_ e limpar o projeto para que seja recompilado. Em seguida, clique com o botão direito no projeto e escolha _Refresh_. Se erros persistirem, entre em contato com o coordenador do projeto. 
+
+Caso não existam mais erros (:x:) no projeto (pode ter _warnings_ -- :warning: -- sem problema), você pode executá-lo no WildFly, porém vai precisar criar o banco de dados, como veremos a seguir.
 
 
 ## Criação do banco e execução do Marvin

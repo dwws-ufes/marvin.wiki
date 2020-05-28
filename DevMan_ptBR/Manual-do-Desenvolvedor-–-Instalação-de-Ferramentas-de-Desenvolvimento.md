@@ -2,7 +2,7 @@ Resolvidas as [ferramentas de gerência de projeto](Manual-do-Desenvolvedor-–-
 
 Tecnologia       | Ferramenta             | Versão  | Download
 ---------------- | ---------------------- | ------- | -------------------------------------------------
-SDK Java         | OpenJDK                | 14      | [jdk.java.net](https://jdk.java.net/14/)
+SDK Java         | OpenJDK                | 13      | [jdk.java.net](https://jdk.java.net/archive/)
 IDE              | Eclipse                | 2020-03 | [eclipse.org](https://www.eclipse.org/downloads/)
 Banco de Dados   | MySQL Community Server | 8.0     | [dev.mysql.com](https://dev.mysql.com/downloads/mysql/)
 Front-end do BD  | MySQL Workbench        | 8.0     | [dev.mysql.com](http://dev.mysql.com/downloads/tools/workbench/)
@@ -12,17 +12,19 @@ Servidor Java EE | WildFly                | 19.1    | [wildfly.org](https://wild
 A seguir, detalhamos algumas instruções de instalação das ferramentas listadas acima.
 
 
-## OpenJDK 14
+## OpenJDK 13
 
 A recomendação é a utilização da versão livre do _Java Development Kit_, o [OpenJDK](https://openjdk.java.net). Isso se dá porque desde a versão 11 do Java, há uma [armadilha legal na instalação do Java](https://blog.joda.org/2018/09/do-not-fall-into-oracles-java-11-trap.html) quando usada a versão mais fácil de instalar, [obtida no site da Oracle](http://www.oracle.com/technetwork/java/javase/downloads/). Apesar de aparentemente a armadilha não afetar o desenvolvimento do Marvin, por ser um projeto sem fins lucrativos, melhor evitar se possível.
 
 A desvantagem é que a instalação pode ser mais complicada, pois o que é disponibilizado para download é um arquivo compactado e não um instalador como na versão da Oracle. Seguem algumas sugestões para diferentes sistemas operacionais (eu testei apenas no MacOS, caso você teste em outro sistema por favor contribua com o manual!):
 
-* Linux: usando o APT, você pode seguir os passos [deste tutorial para o OpenJDK 14](https://computingforgeeks.com/install-oracle-java-openjdk-14-on-ubuntu-debian-linux/);
-* MacOS: usando o [Homebrew](https://brew.sh) (recomendado), você pode seguir os passos [deste tutorial para o OpenJDK 12](https://installvirtual.com/install-openjdk-12-on-mac-os-using-brew/), adaptando para a versão 14. Caso não tenha nem queira instalar o Homebrew, há um [outro tutorial](https://installvirtual.com/how-to-install-openjdk-13-on-mac/) para instalação manual;
-* Windows: uma [resposta no Stack Overflow](https://stackoverflow.com/a/52531093/361343) inclui os passos para instalação do OpenJDK em sua versão 11, que deve ser também adaptado para a versão 14.
+* Linux: usando o APT, você pode seguir os passos [deste tutorial para o OpenJDK 13](https://installvirtual.com/how-to-install-openjdk-13-on-ubuntu-19/) no Ubuntu. Há também um [tutorial que usa o JDK Zulu](https://www.linuxuprising.com/2019/04/install-latest-openjdk-12-11-or-8-in.html), da [Azul](https://www.azul.com/products/zulu-enterprise/), que segundo eles é livre e gratuita, pra Ubuntu, Debian ou RHEL;
+* MacOS: usando o [Homebrew](https://brew.sh) (recomendado), você pode seguir os passos [deste tutorial para o OpenJDK 13](https://installvirtual.com/how-to-install-openjdk-13-on-mac-using-brew/). Caso não tenha nem queira instalar o Homebrew, há um [outro tutorial](https://installvirtual.com/how-to-install-openjdk-13-on-mac/) para instalação manual;
+* Windows: uma [resposta no Stack Overflow](https://stackoverflow.com/a/52531093/361343) inclui os passos para instalação do OpenJDK em sua versão 11, que pode ser adaptado para a versão 13.
 
-**Se você já tem um JDK instalado:** não tem problema ter vários JDKs instalados no mesmo computador. No Eclipse, por exemplo, é possível registrar todos os JDKs instalados e escolher qual deles quer usar em cada projeto. Instale o OpenJDK 14 para usar com o Marvin.
+Além disso, vale notar que apesar do Java 14 já ter sido lançado, homologamos a versão 13 pois, aparentemente, [o WildFly não é compatível com Java 14](https://jira.jboss.org/projects/WFCORE/issues/WFCORE-4282) e a execução do Marvin neste ambiente estava causando erros relacionados a uma classe _deprecated_ que o Java 14 removeu e o WildFly continua usando.
+
+**Se você já tem um JDK instalado:** não tem problema ter vários JDKs instalados no mesmo computador. No Eclipse, por exemplo, é possível registrar todos os JDKs instalados e escolher qual deles quer usar em cada projeto. Instale o OpenJDK 13 para usar com o Marvin.
 
 
 ## Eclipse 2020-03
@@ -31,13 +33,7 @@ O Eclipse é disponibilizado na forma de um instalador que permite a instalaçã
 
 **Se você já tem o Eclipse instalado:** se for outra versão, pode instalar também a versão 2020-03 e ter várias versões do Eclipse instaladas (basta que apontem para _workspaces_ diferentes quando executadas). Se for a versão 2020-03 mas não a composição _for Enterprise Java Developers_, basta ir ao _Eclipse Marketplace_ (como nas instruções abaixo), procurar por _Web Tools Platform_ e instalar este componente.
 
-Ao executar o Eclipse pela primeira vez, abra as preferências da IDE (_Eclipse > Preferences_ ou _Window > Preferences_) e abra a seção _Java > Installed JREs > Execution Environment_. Verifique se o ambiente de execução _JavaSE-14_ está na lista. Caso não esteja, será preciso instalar o [suporte ao Java 14 ao Eclipse 2020-03](https://marketplace.eclipse.org/content/java-14-support-eclipse-2020-03-415) a partir do Marketplace:
-
-1. No Eclipse, clique em _Help > Eclipse Marketplace_;
-2. Procure por _Java 14 Support for Eclipse 2020-03_;
-3. Clique em seu botão _Install_ e siga o fluxo até o componente ser instalado e o Eclipse reiniciado.
-
-Outra extensão que precisa ser instalada é a que vai permitir que o servidor de aplicações WildFly seja controlado de dentro do Eclipse, o [JBoss Tools](https://marketplace.eclipse.org/content/jboss-tools):
+Ao executar o Eclipse pela primeira vez, instale a extensão que permite que o servidor de aplicações WildFly seja controlado de dentro do Eclipse, o [JBoss Tools](https://marketplace.eclipse.org/content/jboss-tools):
 
 1. No Eclipse, clique em _Help > Eclipse Marketplace_;
 2. Procure por _JBoss Tools_;
@@ -67,7 +63,7 @@ Em seguida, podemos já integrá-lo ao Eclipse para poder executá-lo:
 
 4. Na última tela, clique no botão _Browse_ do campo _Home Directory_ e aponte para o diretório do WildFly que você acabou de descompactar;
 
-5. Nesta mesma tela, no campo _Runtime JRE_, assegure-se que o _Execution Environment_ escolhido é o _JavaSE-14_ e clique _Finish_.
+5. Nesta mesma tela, no campo _Runtime JRE_, assegure-se que o _Execution Environment_ escolhido é o _JavaSE-13_ e clique _Finish_.
 
 Para testar se tudo deu certo, selecione o _WildFly 19_ que vai aparecer na visão _Servers_ e clique no botão "play" (:arrow_forward:) verde ou clique com o botão direito e selecione _Start_ para iniciar o servidor. A visão _Console_ do Eclipse deve exibir uma série de mensagens de log, terminando com linhas parecidas com estas abaixo:
 
