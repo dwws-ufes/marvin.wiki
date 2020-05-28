@@ -51,3 +51,5 @@ Como [já explicado](Manual-do-Desenvolvedor-–-Trello), o Trello possui integr
 Dominadas as técnicas e ferramentas de gerenciamento do projeto, falaremos na sequência sobre as ferramentas de desenvolvimento.
 
 :arrow_right: [Instalação das ferramentas de desenvolvimento](Manual-do-Desenvolvedor-–-Instalação-de-Ferramentas-de-Desenvolvimento)
+
+:arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)

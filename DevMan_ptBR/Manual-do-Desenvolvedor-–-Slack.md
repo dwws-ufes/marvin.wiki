@@ -21,3 +21,5 @@ Feito esses passos, você já estará apto a se comunicar com os participantes, 
 Na sequência do manual, falaremos sobre o Trello, plataforma que possui integração com o Slack, facilitando a organização do projeto.
 
 :arrow_right: [Gerência de projeto: Trello](Manual-do-Desenvolvedor-–-Trello)
+
+:arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)

@@ -119,3 +119,5 @@ INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-3) WFLYJCA00
 Instalados (e configurados) o JDK, o Eclipse, o MySQL e o WildFly, já é possível obter o código do Marvin e executá-lo em sua máquina local. No entanto, sugerimos antes disso a realização de um exercício para que você possa se familiarizar com o JButler, uma biblioteca de componentes usada pelo Marvin, bem como a arquitetura proposta e as tecnologias Java EE utilizadas. Veja na sequência.
 
 :arrow_right: [Exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler)
+
+:arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)

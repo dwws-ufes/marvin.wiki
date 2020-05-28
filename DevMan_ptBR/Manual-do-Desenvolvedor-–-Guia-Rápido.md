@@ -12,3 +12,6 @@ Listamos abaixo os passos que devem ser seguidos por desenvolvedores(as) que aca
 
 6. (Em construção)
 
+:arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)
+
+

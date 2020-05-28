@@ -16,3 +16,5 @@ Ao ter acesso ao quadro do Marvin, você verá uma tela parecida com a da figura
 Na figura, podemos perceber como os cartões auxiliam na organização das tarefas. Cartões podem ser criados em uma lista, atribuídos a determinados membros do projeto, ter em seu conteúdo as informações necessárias para realização da tarefa e ser transferido para outras listas para indicar progresso na conclusão da tarefa. Tal procedimento, no entanto, segue o método de gerência de projeto escolhido para o Marvin, o Scrum, que será explicado na sequência do manual.
 
 :arrow_right: [Gerência de projeto: Scrum](Manual-do-Desenvolvedor-–-Scrum)
+
+:arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)
