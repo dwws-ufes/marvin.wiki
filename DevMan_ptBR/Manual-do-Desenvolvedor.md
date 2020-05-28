@@ -14,6 +14,7 @@ Este manual é destinado a alunos(as), bolsistas e voluntários(as) que fazem pa
 * [Exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler)
 * [Implementação: obtenção do código e execução do Marvin](Manual-do-Desenvolvedor-–-Obtenção-e-Execução-do-Código)
 * [Implementação: arquitetura e convenções de código](Manual-do-Desenvolvedor-–-Arquitetura-e-Convenções-de-Código)
+* [Implementação: fluxo de controle de versão](Manual-do-Desenvolvedor-–-Fluxo-de-Controle-de-Versão)
 * [Implementação: como organizar seus testes](Manual-do-Desenvolvedor-–-Organização-dos-Testes)
 
 ## Contribuiram para este manual:
