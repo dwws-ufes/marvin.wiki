@@ -21,7 +21,7 @@ Para concluir, é preciso criar uma chave SSH na sua máquina e cadastrá-la no 
 
 4. [Testar se está funcionando](https://help.github.com/en/github/authenticating-to-github/testing-your-ssh-connection).
 
-Caso a leitura das instruções acima em inglês esteja complicada, uma busca no Google por "cadastrar chave ssh no github" traz diversos tutoriais em português que você pode experimentar.
+Caso a leitura das instruções acima em inglês esteja complicada, uma busca no Google por "cadastrar chave ssh no github" traz diversos tutoriais em português que você pode experimentar. Um exemplo é [este vídeo no YouTube](https://youtu.be/tjZEplICR5g), com um passo a passo em português.
 
 Por fim, para ter acesso de escrita no repositório do Marvin é preciso fazer parte do [time de desenvolvedores do Marvin](https://github.com/orgs/dwws-ufes/teams/marvin/members). Para isso, entre em contato com o coordenador do projeto e informe seu nome de usuário GitHub para que ele possa adicioná-lo.
 
