@@ -7,7 +7,7 @@ A arquitetura do Marvin é muito ligada à [arquitetura do JButler](https://gith
 
 Em primeiro lugar todo o código do Marvin encontra-se abaixo do pacote `br.ufes.informatica.marvin`. A partir deste pacote, são definidos pacotes que representam os módulos do Marvin. A figura abaixo mostra os módulos que já haviam sido criados no momento que esta página do manual foi escrita (você pode ver essa pasta [clicando aqui](https://github.com/dwws-ufes/marvin/tree/master/src/main/java/br/ufes/informatica/marvin)):
 
-[[images/Manual-do-Desenvolvedor-–-Arquitetura-e-Convencoes-de-Codigo-modulos.png]]
+[[images/Arquitetura-e-Convencoes-de-Codigo-modulos.png]]
 
 São eles:
 
@@ -18,11 +18,11 @@ São eles:
 
 Cada módulo é então subdividido em cinco pacotes, organizados em três camadas: apresentação (visão e controle), lógica de negócio (aplicação e domínio) e acesso a dados (persistência). A figura abaixo ([adaptada do JButler](https://github.com/dwws-ufes/jbutler/wiki/Tutorial04)) ilustra esta arquitetura e indica os componentes que estão presentes em cada pacote, bem como a atuação das tecnologias [Jakarta EE](https://jakarta.ee/about/) envolvidas:
 
-[[images/Manual-do-Desenvolvedor-–-Arquitetura-e-Convencoes-de-Codigo-arquitetura-e-tecnologias.png]]
+[[images/Arquitetura-e-Convencoes-de-Codigo-arquitetura-e-tecnologias.png]]
 
 Para explicar em mais detalhes como os diversos componentes se conectam, formando a arquitetura acima, vamos usar como exemplo o módulo `core` e a funcionalidade de troca de senha (_Change Password_). A figura abaixo mostra os módulos do Marvin no projeto Eclipse e as subdivisões do módulo `core` em pacotes (note que há um pacote não mencionado acima, `exceptions`, vamos explicá-lo mais adiante):
 
-[[images/Manual-do-Desenvolvedor-–-Arquitetura-e-Convencoes-de-Codigo-pacotes.png]]
+[[images/Arquitetura-e-Convencoes-de-Codigo-pacotes.png]]
 
 Geralmente começamos a implementação pelas classes que representam o domínio do problema, ou seja, o pacote `domain`. Na funcionalidade de troca de senha, a classe de domínio envolvida é a classe `Academic` [:link:](https://github.com/dwws-ufes/marvin/blob/031fb56fdcbda520883dea0008c4123d6d5499b5/src/main/java/br/ufes/informatica/marvin/core/domain/Academic.java), que representa um usuário do sistema (**Nota:** nos exemplos de código abaixo não incluiremos os _imports_ e removeremos também partes não relevantes do código, indicado por `/* ... */` ao final da classe):
 
