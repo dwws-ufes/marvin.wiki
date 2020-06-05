@@ -10,7 +10,11 @@ Listamos abaixo os passos que devem ser seguidos por desenvolvedores(as) que aca
 
 5. Antes de obter o Marvin, porém, recomendamos que você faça um [exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler), que é uma biblioteca de componentes utilizada pelo Marvin e que também define a arquitetura geral do sistema;
 
-6. (Em construção)
+6. Enfim, [configure o Git, obtenha o código e execute o Marvin](Manual-do-Desenvolvedor-–-Obtenção-e-Execução-do-Código) na sua máquina! Você vai precisar de uma conta no GitHub devidamente ligada à sua máquina de desenvolvimento e pedir ao coordenador do projeto que te adicione ao time de desenvolvedores do Marvin;
+
+7. Apesar de já ser possível começar a escrever código pro Marvin, é preciso antes obter algumas informações importantes para a fase de implementação. Comece aprendendo sobre [arquitetura e convenções de código](Manual-do-Desenvolvedor-–-Arquitetura-e-Convenções-de-Código);
+
+8. (Em construção)
 
 :arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)
 
