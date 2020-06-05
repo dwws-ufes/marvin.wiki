@@ -26,7 +26,7 @@ Caso a leitura das instruções acima em inglês esteja complicada, uma busca no
 Por fim, para ter acesso de escrita no repositório do Marvin é preciso fazer parte do [time de desenvolvedores do Marvin](https://github.com/orgs/dwws-ufes/teams/marvin/members). Para isso, entre em contato com o coordenador do projeto e informe seu nome de usuário GitHub para que ele possa adicioná-lo.
 
 
-## Obtenção do Código
+## Obtenção do código
 
 Com o git devidamente configurado e tendo uma conta no GitHub com acesso SSH autorizado para o [repositório do Marvin](https://github.com/dwws-ufes/marvin), podemos obter o projeto de dentro do Eclipse, seguindo os passos abaixo:
 

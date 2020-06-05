@@ -1,13 +1,13 @@
 Resolvidas as [ferramentas de gerência de projeto](Manual-do-Desenvolvedor-–-Slack), passamos às ferramentas de desenvolvimento. A tabela abaixo resume as ferramentas que devem ser instaladas e suas respectivas versões homologadas para o projeto, com link para o donwload:
 
-Tecnologia       | Ferramenta             | Versão  | Download
----------------- | ---------------------- | ------- | -------------------------------------------------
-SDK Java         | OpenJDK                | 13      | [jdk.java.net](https://jdk.java.net/archive/)
-IDE              | Eclipse                | 2020-03 | [eclipse.org](https://www.eclipse.org/downloads/)
-Banco de Dados   | MySQL Community Server | 8.0     | [dev.mysql.com](https://dev.mysql.com/downloads/mysql/)
-Front-end do BD  | MySQL Workbench        | 8.0     | [dev.mysql.com](http://dev.mysql.com/downloads/tools/workbench/)
-Driver JDBC      | MySQL Connector/J      | 8.0     | [dev.mysql.com](http://dev.mysql.com/downloads/connector/j/)
-Servidor Java EE | WildFly                | 19.1    | [wildfly.org](https://wildfly.org/downloads/)
+Tecnologia          | Ferramenta             | Versão  | Download
+------------------- | ---------------------- | ------- | -------------------------------------------------
+SDK Java            | OpenJDK                | 13      | [jdk.java.net](https://jdk.java.net/archive/)
+IDE                 | Eclipse                | 2020-03 | [eclipse.org](https://www.eclipse.org/downloads/)
+Banco de Dados      | MySQL Community Server | 8.0     | [dev.mysql.com](https://dev.mysql.com/downloads/mysql/)
+Front-end do BD     | MySQL Workbench        | 8.0     | [dev.mysql.com](http://dev.mysql.com/downloads/tools/workbench/)
+Driver JDBC         | MySQL Connector/J      | 8.0     | [dev.mysql.com](http://dev.mysql.com/downloads/connector/j/)
+Servidor Jakarta EE | WildFly                | 19.1    | [wildfly.org](https://wildfly.org/downloads/)
 
 A seguir, detalhamos algumas instruções de instalação das ferramentas listadas acima.
 
@@ -29,7 +29,7 @@ Além disso, vale notar que apesar do Java 14 já ter sido lançado, homologamos
 
 ## Eclipse 2020-03
 
-O Eclipse é disponibilizado na forma de um instalador que permite a instalação de diversas composições da IDE (para Java, Java EE, C/C++, etc.). Selecione e instale a composição _Eclipse IDE for Enterprise Java Developers_.
+O Eclipse é disponibilizado na forma de um instalador que permite a instalação de diversas composições da IDE (para Java, [Jakarta EE](https://jakarta.ee/about/), C/C++, etc.). Selecione e instale a composição _Eclipse IDE for Enterprise Java Developers_.
 
 **Se você já tem o Eclipse instalado:** se for outra versão, pode instalar também a versão 2020-03 e ter várias versões do Eclipse instaladas (basta que apontem para _workspaces_ diferentes quando executadas). Se for a versão 2020-03 mas não a composição _for Enterprise Java Developers_, basta ir ao _Eclipse Marketplace_ (como nas instruções abaixo), procurar por _Web Tools Platform_ e instalar este componente.
 
@@ -112,7 +112,7 @@ INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-3) WFLYJCA00
 
 (Se estiver curioso porque o log reporta que o driver do MySQL não é compatível com JDBC, leia [este post no Stack Overflow](https://stackoverflow.com/questions/15991364/jboss-deploying-non-jdbc-compliant-driver-class-com-mysql-jdbc-driver). Não se preocupe que ainda assim vai funcionar.)
 
-Instalados (e configurados) o JDK, o Eclipse, o MySQL e o WildFly, já é possível obter o código do Marvin e executá-lo em sua máquina local. No entanto, sugerimos antes disso a realização de um exercício para que você possa se familiarizar com o JButler, uma biblioteca de componentes usada pelo Marvin, bem como a arquitetura proposta e as tecnologias Java EE utilizadas. Veja na sequência.
+Instalados (e configurados) o JDK, o Eclipse, o MySQL e o WildFly, já é possível obter o código do Marvin e executá-lo em sua máquina local. No entanto, sugerimos antes disso a realização de um exercício para que você possa se familiarizar com o JButler, uma biblioteca de componentes usada pelo Marvin, bem como a arquitetura proposta e as tecnologias Jakarta EE utilizadas. Veja na sequência.
 
 :arrow_right: [Exercício para familiarizar-se com o JButler](Manual-do-Desenvolvedor-–-Exercício-JButler)
 
