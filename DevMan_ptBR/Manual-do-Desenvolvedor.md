@@ -16,6 +16,7 @@ Este manual é destinado a alunos(as), bolsistas e voluntários(as) que fazem pa
 * [Implementação: arquitetura e convenções de código](Manual-do-Desenvolvedor-–-Arquitetura-e-Convenções-de-Código)
 * [Implementação: fluxo de controle de versão](Manual-do-Desenvolvedor-–-Fluxo-de-Controle-de-Versão)
 * [Implementação: como organizar seus testes](Manual-do-Desenvolvedor-–-Organização-dos-Testes)
+* [Implementação: desenvolvimento do front-end](Manual-do-Desenvolvedor-–-Desenvolvimento-do-Front-End)
 
 ## Contribuiram para este manual:
 
