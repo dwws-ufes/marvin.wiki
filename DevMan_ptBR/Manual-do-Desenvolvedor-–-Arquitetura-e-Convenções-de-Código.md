@@ -126,6 +126,112 @@ public class AcademicJPADAO extends BaseJPADAO<Academic> implements AcademicDAO 
 }
 ```
 
+Como parte do [exercício JButler](Manual-do-Desenvolvedor-–-Exercício-JButler), você também já deve ter aprendido sobre a superinterface `BaseDAO` e a superclasse `BaseJPADAO`, que trazem uma série de funcionalidades básicas aos DAOs. Os métodos `getEntityManager()` e `getOrderList()` tem a ver com essa herança do JButler. Já o método `retrieveByEmail()` existe para que seja implementado o login: dado um e-mail, retorna o acadêmico correspondente (ou lança `PersistentObjectNotFoundException` se não há cadastro com o e-mail especificado). Finalmente, `retrieveByPasswordCode()` será usado pela funcionalidade de troca de senha, como será explicado a seguir.
+
+Implementada a classe de domínio e o seu DAO, vamos para o outro extremo da arquitetura e apresentar as páginas Web que permitem que o usuário acesse a funcionalidade de troca de senha (pacote `View`). Um link para esta funcionalidade encontra-se na página de _login_. Em _Deployed Resources_, abra `webapp/login.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/login.xhtml): e veja em uma de suas últimas linhas o link:
+
+```xhtml
+<p:link outcome="/core/changePassword/index.xhtml" value="#{msgsCore['login.text.forgot']}" /><br/>
+```
+
+Se você ainda se lembre da [parte 3 do tutorial do JButler](https://github.com/dwws-ufes/jbutler/wiki/Tutorial03), sabe que `#{msgsCore['login.text.forgot']}` é uma referência a um _resource bundle_ cadastrado no `faces-config.xml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/faces-config.xml) para internacionalização da aplicação. Se abrir no pacote `br.ufes.informatica.marvin.core.view` o arquivo `messages.properties` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/view/messages.properties) verá que `login.text.forgot = I forgot my password`. Ao clicar neste link, o resultado (_outcome_) é a página `/core/changePassword/index.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/core/changePassword/index.xhtml):
+
+```xhtml
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+	xmlns:adm="http://github.com/adminfaces"
+	template="/WEB-INF/templates/template.xhtml">
+
+	<f:metadata>
+	    <f:viewParam name="code" value="#{changePasswordController.passwordCode}" />
+	    <f:viewAction action="#{changePasswordController.checkCode}" />
+	</f:metadata>	
+
+	<ui:define name="title">
+		<h:outputText value="#{msgsCore['changePassword.title']}" />
+	</ui:define>
+    
+    <ui:define name="description">
+    	<h:outputText value="#{msgsCore['changePassword.title.description']}" />
+    </ui:define>
+
+  	<ui:define name="body">
+		<!-- Shown if the password code is invalid. -->
+		<h:panelGroup id="invalidCodePanel" rendered="#{not changePasswordController.validCode}">
+			<p><h:outputText value="#{msgsCore['changePassword.text.instructions.reset']}" /></p>
+		
+			<!-- The form to be filled with the e-mail in order to reset the password. -->
+			<ui:decorate template="/WEB-INF/templates/form.xhtml">
+				<ui:param name="formName" value="resetForm" /> 
+				<ui:param name="formLabel" value="#{msgsCore['changePassword.form.reset']}" />
+				<p:focus />
+
+				<ui:decorate template="/WEB-INF/templates/formfield.xhtml">
+					<ui:param name="fieldName" value="email" />
+					<ui:param name="label" value="#{msgsCore['changePassword.field.email']}" />
+					<p:inputText id="email" value="#{changePasswordController.email}" required="true">
+						<f:ajax event="blur" render="emailField" />
+					</p:inputText>
+				</ui:decorate>
+
+				<ui:decorate template="/WEB-INF/templates/formbuttonpanel.xhtml">
+					<p:button id="cancelButton" value="#{msgsCore['changePassword.button.cancel']}" outcome="/login.xhtml" icon="fa fa-fw fa-times-circle" />
+					<p:commandButton id="resetButton" value="#{msgsCore['changePassword.button.reset']}" action="#{changePasswordController.resetPassword}" update=":messages :info-messages resetForm" icon="fa fa-fw fa-repeat" />
+				</ui:decorate>
+			</ui:decorate>			
+		</h:panelGroup>
+
+		<!-- Shown if the password code is valid. -->
+		<h:panelGroup id="validCodePanel" rendered="#{changePasswordController.validCode}">
+			<p><h:outputFormat value="#{msgsCore['changePassword.text.instructions.new']}"><f:param value="#{changePasswordController.academic.shortName}" /></h:outputFormat></p>
+
+			<!-- The form to be filled with the new password to set. -->
+			<ui:decorate template="/WEB-INF/templates/form.xhtml">
+				<ui:param name="formName" value="form" /> 
+				<ui:param name="formLabel" value="#{msgsCore['changePassword.form.new']} #{changePasswordController.academic.name}" />
+				<p:focus />
+
+				<ui:decorate template="/WEB-INF/templates/formfield.xhtml">
+					<ui:param name="fieldName" value="password" />
+					<ui:param name="label" value="#{msgsCore['changePassword.field.password']}" />
+					<p:password id="password" minLength="6" value="#{changePasswordController.password}" required="true" feedback="true" promptLabel="#{msgs['primefaces.password.prompt']}" weakLabel="#{msgs['primefaces.password.weak']}" goodLabel="#{msgs['primefaces.password.good']}" strongLabel="#{msgs['primefaces.password.strong']}" />
+				</ui:decorate>
+
+				<ui:decorate template="/WEB-INF/templates/formfield.xhtml">
+					<ui:param name="fieldName" value="repeatPassword" />
+					<ui:param name="label" value="#{msgsCore['changePassword.field.repeatPassword']}" />
+					<p:password id="repeatPassword" value="#{changePasswordController.repeatPassword}" required="true" feedback="false">
+						<f:ajax event="blur" render=":messages" listener="#{changePasswordController.ajaxCheckPasswords}" execute="password repeatPassword" />
+					</p:password>
+				</ui:decorate>
+
+				<ui:decorate template="/WEB-INF/templates/formbuttonpanel.xhtml">
+					<p:button id="cancelButton" value="#{msgsCore['changePassword.button.cancel']}" icon="fa fa-fw fa-times-circle" outcome="/login" />
+					<p:commandButton id="newPasswordButton" action="#{changePasswordController.setNewPassword}" value="#{msgsCore['changePassword.button.new']}" update=":messages :info-messages :validCodePanel :invalidCodePanel" icon="fa fa-fw fa-save" />
+				</ui:decorate>
+			</ui:decorate>
+		</h:panelGroup>
+	</ui:define>
+</ui:composition>
+```
+
+A página é uma composição Facelets, nos mesmos moldes do que é feito [na parte 2 do tutorial JButler](https://github.com/dwws-ufes/jbutler/wiki/Tutorial02), mas não muito bem explicado: ela parte do _template_ `/WEB-INF/templates/template.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/template.xhtml), que por sua vez é baseado no [AdminFaces](https://adminfaces.github.io/site/) e completa, por meio da _tag_ `<ui:define />`, as três lacunas deixadas pelo _template_: `title` (título da página), `description` (frase que descreve aquela página/funcionalidade e aparece logo abaixo do título) e `body` (corpo da página). Além disso, esta página possui a _tag_ `<f:metadata />` que serve para receber um parâmetro, como veremos a seguir.
+
+No corpo da página, podemos ver que a mesma página serve em dois momentos diferentes analisando as _tags_ `<h:panelGroup />`, mais especificamente quais são as condições para que esses paineis sejam renderizados (parâmetro `rendered`). O primeiro painel é renderizado quando não há um código válido (`not changePasswordController.validCode`) enquanto o segundo é o contrário (`changePasswordController.validCode`). Tais expressões se referem ao controlador associado a esta funcionalidade, que apresentaremos mais abaixo. Por enquanto basta saber que quando chegamos à página a partir do link na página de login, ainda não há código e, portanto, `validCode` é falso e o primeiro painel é mostrado.
+
+Neste painel, há um formulário que é construído com base em outros _templates_ do Facelets: `/WEB-INF/templates/form.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/form.xhtml), `/WEB-INF/templates/formfield.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formfield.xhtml) e `/WEB-INF/templates/formbuttonpanel.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formbuttonpanel.xhtml). Isso serve para padronizar o visual dos formulários em todo o sistema, assim a página se concentra em quais campos existem e não em como eles devem ser apresentados. O formulário contém um único campo para que o visitante digite seu e-mail, além de um botão para cancelar a troca de senha (volta para o _login_) e um para continuar a troca de senha. 
+
+Neste momento, precisamos apresentar o controlador associado à funcionalidade de troca de senha, a classe `ChangePasswordController` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/controller/ChangePasswordController.java), no pacote `br.ufes.informatica.marvin.core.controller`:
+
+```java
+// Em construção.
+```
+
 (Em construção)
 
 
