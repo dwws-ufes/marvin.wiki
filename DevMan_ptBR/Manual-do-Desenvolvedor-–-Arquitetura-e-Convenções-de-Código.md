@@ -226,11 +226,115 @@ No corpo da página, podemos ver que a mesma página serve em dois momentos dife
 
 Neste painel, há um formulário que é construído com base em outros _templates_ do Facelets: `/WEB-INF/templates/form.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/form.xhtml), `/WEB-INF/templates/formfield.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formfield.xhtml) e `/WEB-INF/templates/formbuttonpanel.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formbuttonpanel.xhtml). Isso serve para padronizar o visual dos formulários em todo o sistema, assim a página se concentra em quais campos existem e não em como eles devem ser apresentados. O formulário contém um único campo para que o visitante digite seu e-mail, além de um botão para cancelar a troca de senha (volta para o _login_) e um para continuar a troca de senha. 
 
-Neste momento, precisamos apresentar o controlador associado à funcionalidade de troca de senha, a classe `ChangePasswordController` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/controller/ChangePasswordController.java), no pacote `br.ufes.informatica.marvin.core.controller`:
+Neste momento, precisamos apresentar o controlador associado à funcionalidade de troca de senha, a classe `ChangePasswordController` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/controller/ChangePasswordController.java), no pacote `br.ufes.informatica.marvin.core.controller`, para depois falar da relação entre `View` e `Controller`:
 
 ```java
-// Em construção.
+package br.ufes.informatica.marvin.core.controller;
+
+@Named
+@ConversationScoped
+public class ChangePasswordController extends JSFController {
+	/** The "Change Password" service. */
+	@EJB
+	private ChangePasswordService changePasswordService;
+
+	/** Input: the e-mail supplied by the user to initiate the password changing process. */
+	private String email;
+
+	/** Getter for email. */
+	public String getEmail() {
+		return email;
+	}
+
+	/** Setter for email. */
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	/**
+	 * Controller method that starts the password reset process by asking the service class to send the e-mail with the
+	 * code to the given address.
+	 */
+	public void resetPassword() {
+		// Request the password reset and display a message.
+		changePasswordService.resetPassword(email);
+		addGlobalI18nMessage("msgsCore", FacesMessage.SEVERITY_INFO, "changePassword.message.resetRequested.summary", new Object[] {}, "changePassword.message.resetRequested.detail", new Object[] { email });
+	}
+    
+    /* ... */
+}
 ```
+
+No formulário, o campo do e-mail possui como `value` a expressão `#{changePasswordController.email}`, o que faz com que o JSF chame o método `setEmail()` no controlador e armazene o valor digitado no formulário no atributo `email` do objeto `ChangePasswordController`. Analogamente, o botão `resetButton` possui como `action` a expressão `#{changePasswordController.resetPassword}`, o que significa que o método `resetPassword()` do objeto controlador será chamado quando o visitante clicar no botão. Assim, portanto, se dá a relação entre `View` (a página XHTML) e `Controller` (a instância da classe controladora).
+
+O controlador então chama serviços das classes de aplicação, estabelecendo a relação unidirecional entre `Controller` e `Application`. No exemplo em questão, uma instância da classe de aplicação é injetada como atributo do controlador (`changePasswordService`), que chama o método `resetPassword()` passando o e-mail que chegou do formulário. O resultado é exibido de volta na página XHTML por meio de uma mensagem de informação (`addGlobalI18nMessage()` é um método oferecido pelo JButler), mostrando que a relação entre `View` e `Controller` é bidirecional.
+
+Finalizando a arquitetura, chegamos ao seu ponto central, o pacote `Application` e sua relação com `Domain` e `Persistence`. Em `br.ufes.informatica.marvin.core.application` temos a classe de aplicação responsável pelo serviço de troca de senha implementada da mesma forma que os DAOs no pacote `Persistence`, ou seja, um _Stateless EJB_ composto por uma interface local e uma implementação. Apresentamos primeiro a interface `ChangePasswordService` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/application/ChangePasswordService.java):
+
+```java
+package br.ufes.informatica.marvin.core.application;
+
+@Local
+public interface ChangePasswordService extends Serializable {
+	Academic retrieveAcademicByPasswordCode(String passwordCode) throws InvalidPasswordCodeException;
+
+	void setNewPassword(String passwordCode, String password) throws InvalidPasswordCodeException, OperationFailedException;
+
+	void resetPassword(String email);
+}
+```
+
+E temos também a classe `ChangePasswordServiceBean` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/application/ChangePasswordServiceBean.java), da qual mostraremos apenas a implementação do método `resetPassword()`:
+
+```java
+package br.ufes.informatica.marvin.core.application;
+
+@Stateless
+public class ChangePasswordServiceBean implements ChangePasswordService {
+	@EJB
+	private AcademicDAO academicDAO;
+
+	@EJB
+	private CoreInformation coreInformation;
+
+	@Inject
+	private Event<MailEvent> mailEvent;
+
+	@Override
+	public void resetPassword(String email) {
+		try {
+			// Retrieves the academic that owns the email and sets a new password code.
+			Academic academic = academicDAO.retrieveByEmail(email);
+			academic.setPasswordCode(UUID.randomUUID().toString());
+
+			// Creates the data model with the information needed to send an e-mail with the reset code.
+			Map<String, Object> dataModel = new HashMap<>();
+			dataModel.put("config", coreInformation.getCurrentConfig());
+			dataModel.put("academic", academic);
+
+			// Then, fire an e-mail event so the e-mail gets sent.
+			mailEvent.fire(new MailEvent(email, MailerTemplate.RESET_PASSWORD, dataModel));
+		}
+		catch (PersistentObjectNotFoundException | MultiplePersistentObjectsFoundException e) {
+			logger.log(Level.WARNING, "No academic with the given e-mail: {0}. Staying silent, since this is a reset password feature.", new Object[] { email });
+		}
+	}
+}
+```
+
+A implementação de `resetPassword()` ilustra as relações unidirecionais que o pacote `Application` tem com `Domain` (um objeto da classe de domínio `Academic` é manipulado) e com `Persistence` (o DAO relativo a esta classe de domínio é usado para recuperar o objeto que é manipulado). Além de atribuir um código aleatório (`UUID.randomUUID()`) ao acadêmico cujo e-mail foi informado pelo usuário, a classe de aplicação dispara um evento que faz uma outra classe do mesmo pacote enviar um e-mail com base em um _template_ para o e-mail informado, incluindo o código gerado, o que permite ao usuário do sistema redefinir sua senha. Qualquer exceção, neste caso, é ignorada pois não queremos informar ao visitante se o e-mail inserido está ou não nas bases de dados do Marvin, visto que ele pode estar sondando se uma terceira pessoa está cadastrada ou não.
+
+Falando em exceções, na arquitetura do Marvin existe um pacote específico para exceções que representam cursos alternativos nos cenários/casos de uso do sistema. O método `resetPassword()` não utiliza nenhuma exceção deste tipo (`PersistentObjectNotFoundException` e `MultiplePersistentObjectsFoundException` são exceções ligadas ao pacote `Persistence` e vem do JButler), mas os outros dois métodos desse EJB de aplicação fazem referência a `InvalidPasswordCodeException`, que representa o cenário em que alguém tenta prosseguir com o processo de troca de seha com um código inválido.
+
+Em resumo, temos as seguintes relações entre as camadas da arquitetura do Marvin:
+
+* `View` :left_right_arrow: `Controller`: páginas Web XHTML enviam dados de formulários que são capturados por classes controladoras por meio de métodos `setNomeDoCampo()` e geralmente armazenados em atributos, bem como acionam métodos das classes controladoras. Estas enviam dados de volta por meio de seus atributos e métodos `getNomeDoCampo()` referenciados nas páginas XHTML que são exibidas como resultado (usando AJAX ou não) ou por meio de exibição de mensagens e erro/informação (como no exemplo acima). As referências das páginas Web a elementos da classe controladora são feitas por meio de _Expression Language_ do JSF;
+
+* `Controller` :arrow_right: (`Application` & `Exception`): a classe controladora, de posse dos dados e comandos que vieram da página Web, chamam serviços de EJBs do tipo _stateless_, possivelmente recebendo de volta algum valor de retorno ou uma exceção que represente um curso alternativo do cenário/caso de uso relativo à funcionalidade que está sendo executada. Com base nisso o controlador deve dar o retorno para a página Web. A classe de aplicação é injetada na classe controladora pelo CDI;
+
+* `Application` :arrow_right: (`Domain` & `Persistence`): para realizar um cenário/caso de uso do sistema, a classe de aplicação instancia e manipula objetos de domínio, muitas vezes recuperando-os do banco de dados via DAOs (que também são _stateless EJBs_ e são injetados pelo CDI). Os DAOs se comunicam com o banco de dados via JPA e as classes de domínio usam anotações JPA para definir o mapeamento objeto/relacional.
+
+### Exercício
 
 (Em construção)
 
