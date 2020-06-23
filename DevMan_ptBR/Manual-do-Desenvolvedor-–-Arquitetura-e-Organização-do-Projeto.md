@@ -1,4 +1,4 @@
-Para começar a contribuir com código para o Marvin, é preciso em primeiro lugar entender sua arquitetura e conhecer as convenções de código a serem respeitadas. Por fim, falamos também sobre a organização do projeto Marvin no Eclipse.
+Para começar a contribuir com código para o Marvin, é preciso em primeiro lugar entender sua arquitetura a organização do projeto Marvin no Eclipse.
 
 
 ## Arquitetura do Marvin
@@ -7,7 +7,7 @@ A arquitetura do Marvin é muito ligada à [arquitetura do JButler](https://gith
 
 Em primeiro lugar todo o código do Marvin encontra-se abaixo do pacote `br.ufes.informatica.marvin`. A partir deste pacote, são definidos pacotes que representam os módulos do Marvin. A figura abaixo mostra os módulos que já haviam sido criados no momento que esta página do manual foi escrita (você pode ver essa pasta clicando no ícone [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/java/br/ufes/informatica/marvin), que será usado ao longo do texto para ligar com o respectivo código no repositório do Marvin):
 
-[[images/Arquitetura-e-Convencoes-de-Codigo-modulos.png]]
+[[images/Arquitetura-e-Organizacao-do-Projeto-modulos.png]]
 
 São eles:
 
@@ -18,11 +18,11 @@ São eles:
 
 Cada módulo é então subdividido em cinco pacotes, organizados em três camadas: apresentação (visão e controle), lógica de negócio (aplicação e domínio) e acesso a dados (persistência). A figura abaixo ([adaptada do JButler](https://github.com/dwws-ufes/jbutler/wiki/Tutorial04)) ilustra esta arquitetura e indica os componentes que estão presentes em cada pacote, bem como a atuação das tecnologias [Jakarta EE](https://jakarta.ee/about/) envolvidas:
 
-[[images/Arquitetura-e-Convencoes-de-Codigo-arquitetura-e-tecnologias.png]]
+[[images/Arquitetura-e-Organizacao-do-Projeto-arquitetura-e-tecnologias.png]]
 
 Para explicar em mais detalhes como os diversos componentes se conectam, formando a arquitetura acima, vamos usar como exemplo o módulo `core` e a funcionalidade de troca de senha (_Change Password_). A figura abaixo mostra os módulos do Marvin no projeto Eclipse e as subdivisões do módulo `core` em pacotes (note que há um pacote não mencionado acima, `exceptions`, vamos explicá-lo mais adiante):
 
-[[images/Arquitetura-e-Convencoes-de-Codigo-pacotes.png]]
+[[images/Arquitetura-e-Organizacao-do-Projeto-pacotes.png]]
 
 Geralmente começamos a implementação pelas classes que representam o domínio do problema, ou seja, o pacote `domain`. Na funcionalidade de troca de senha, a classe de domínio envolvida é a classe `Academic` [:link:](https://github.com/dwws-ufes/marvin/blob/031fb56fdcbda520883dea0008c4123d6d5499b5/src/main/java/br/ufes/informatica/marvin/core/domain/Academic.java), que representa um usuário do sistema (**Nota:** nos exemplos de código abaixo não incluiremos os _imports_ e removeremos também partes não relevantes do código, indicado por `/* ... */` ao final da classe):
 
@@ -359,16 +359,11 @@ Os passos seguintes do procedimento de troca de senha são descritos brevemente 
 9. De volta ao método `setNewPassword()` do controlador `ChangePasswordController` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/controller/ChangePasswordController.java), se tudo deu certo ele retorna a _string_ `"done.xhtml?faces-redirect=true"`, o que faz com que o JSF faça um redirecionamento (nova requisição) a `/core/changePassword/done.xhtml`. Esta página simplesmente diz que a troca de senha foi efetuada com sucesso (vide `changePassword.text.done` no `messages.properties` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/view/messages.properties) do módulo `core`) e um botão leva o visitante de volta à página de _login_. Note também que uma _tag_ `<f:viewAction />` nesta página chama o método `end()` no controlador para terminar a conversação CDI.
 
 
-## Convenções de código
-
-(Em construção)
-
-
 ## Organização do projeto
 
 (Em construção)
 
 
-:arrow_right: [Implementação: fluxo de controle de versão](Manual-do-Desenvolvedor-–-Fluxo-de-Controle-de-Versão)
+:arrow_right: [Implementação: convenções de código](Manual-do-Desenvolvedor-–-Convenções-de-Código)
 
 :arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)

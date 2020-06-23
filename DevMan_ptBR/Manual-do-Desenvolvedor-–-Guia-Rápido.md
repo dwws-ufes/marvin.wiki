@@ -12,7 +12,7 @@ Listamos abaixo os passos que devem ser seguidos por desenvolvedores(as) que aca
 
 6. Enfim, [configure o Git, obtenha o código e execute o Marvin](Manual-do-Desenvolvedor-–-Obtenção-e-Execução-do-Código) na sua máquina! Você vai precisar de uma conta no GitHub devidamente ligada à sua máquina de desenvolvimento e pedir ao coordenador do projeto que te adicione ao time de desenvolvedores do Marvin;
 
-7. Apesar de já ser possível começar a escrever código pro Marvin, é preciso antes obter algumas informações importantes para a fase de implementação. Comece aprendendo sobre [arquitetura e convenções de código](Manual-do-Desenvolvedor-–-Arquitetura-e-Convenções-de-Código);
+7. Apesar de já ser possível começar a escrever código pro Marvin, é preciso antes obter algumas informações importantes para a fase de implementação. Comece aprendendo sobre [arquitetura e organização do projeto](Manual-do-Desenvolvedor-–-Arquitetura-e-Organização-do-Projeto);
 
 8. (Em construção)
 
