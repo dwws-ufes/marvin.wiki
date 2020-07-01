@@ -361,7 +361,7 @@ Os passos seguintes do procedimento de troca de senha são descritos brevemente 
 
 ## Organização do projeto
 
-O Marvin segue a organização padrão de um projeto gerenciado pelo [Maven](https://maven.apache.org) e que é reorganizada de uma forma mais amigável pela _view_ _Project Explorer_ do Eclipse. Descrevemos abaixo os arquivos e pastas que compõem o projeto (sem a reorganização do Eclipse):
+O Marvin segue a organização padrão de um projeto gerenciado pelo [Maven](https://maven.apache.org) e que é apresentada de uma forma mais amigável pela _view_ _Project Explorer_ do Eclipse. Descrevemos abaixo os arquivos e pastas que compõem o projeto (sem a reorganização do Eclipse):
 
 * `LICENSE` [:link:](https://github.com/dwws-ufes/marvin/blob/master/LICENSE): arquivo que descreve a licença adotada pelo projeto ([GNU GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.pt-br.html));
 
@@ -369,7 +369,7 @@ O Marvin segue a organização padrão de um projeto gerenciado pelo [Maven](htt
 
 * `README.md` [:link:](https://github.com/dwws-ufes/marvin/blob/master/README.md): conteúdo que aparece na [página inicial do repositório do Marvin](https://github.com/dwws-ufes/marvin/) no GitHub;
 
-* `src/main/java` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/java/): pasta que contém as classes principais do projeto, por exemplo todas as que foram descritas no exemplo acima;
+* `src/main/java` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/java/): pasta que contém as classes principais do projeto, por exemplo todas as que foram descritas acima como parte da função de troca de senha;
 
 * `src/main/jpa` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/jpa/): pasta que contém os metamodelos das classes de domínio para que possam ser feitas consultas _typesafe_ em JPA com a API de Critérios ([este artigo](https://www.ibm.com/developerworks/br/java/library/j-typesafejpa/index.html) fala sobre este assunto, caso você não saiba do que se trata, vale a pena aprender antes de trabalhar no Marvin). Tais classes são geradas automaticamente pelo Eclipse, por isso inclusive às vezes só de trazer o Marvin pro seu computador pode gerar alterações no repositório que o git vai querer incluir no _commit_ (mais sobre isso depois);
 
@@ -387,7 +387,7 @@ Falando no Eclipse, concluimos esta parte do manual com a visão _Project Explor
 
 [[images/Arquitetura-e-Organizacao-do-Projeto-eclipse.png]]
 
-As configurações do `src/main/webapp/WEB-INF/web.xml` podem ser vistas no item _Deployment Descriptor: marvin_; a configuração do JPA `src/main/resources/META-INF/persistence.xml` encontra-se abaixo de _JPA Content_; com exceção da pasta com as páginas/recursos Web, todas as páginas de código-fonte encontram-se abaixo de _Java Resources_; já a pasta `src/main/webapp` encontra-se abaixo de _Deployed Resources_.
+As configurações do `src/main/webapp/WEB-INF/web.xml` podem ser vistas no item _Deployment Descriptor: marvin_; a configuração do JPA `src/main/resources/META-INF/persistence.xml` encontra-se abaixo de _JPA Content_; com exceção da pasta com as páginas/recursos Web, todas as pastas de código-fonte encontram-se abaixo de _Java Resources_; já a pasta `src/main/webapp` encontra-se abaixo de _Deployed Resources_.
 
 
 :arrow_right: [Implementação: convenções de código](Manual-do-Desenvolvedor-–-Convenções-de-Código)
