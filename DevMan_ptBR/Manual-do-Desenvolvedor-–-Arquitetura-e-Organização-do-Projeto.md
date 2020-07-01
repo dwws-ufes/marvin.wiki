@@ -361,7 +361,33 @@ Os passos seguintes do procedimento de troca de senha são descritos brevemente 
 
 ## Organização do projeto
 
-(Em construção)
+O Marvin segue a organização padrão de um projeto gerenciado pelo [Maven](https://maven.apache.org) e que é reorganizada de uma forma mais amigável pela _view_ _Project Explorer_ do Eclipse. Descrevemos abaixo os arquivos e pastas que compõem o projeto (sem a reorganização do Eclipse):
+
+* `LICENSE` [:link:](https://github.com/dwws-ufes/marvin/blob/master/LICENSE): arquivo que descreve a licença adotada pelo projeto ([GNU GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.pt-br.html));
+
+* `pom.xml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/pom.xml): arquivo de configuração do Maven;
+
+* `README.md` [:link:](https://github.com/dwws-ufes/marvin/blob/master/README.md): conteúdo que aparece na [página inicial do repositório do Marvin](https://github.com/dwws-ufes/marvin/) no GitHub;
+
+* `src/main/java` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/java/): pasta que contém as classes principais do projeto, por exemplo todas as que foram descritas no exemplo acima;
+
+* `src/main/jpa` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/jpa/): pasta que contém os metamodelos das classes de domínio para que possam ser feitas consultas _typesafe_ em JPA com a API de Critérios ([este artigo](https://www.ibm.com/developerworks/br/java/library/j-typesafejpa/index.html) fala sobre este assunto, caso você não saiba do que se trata, vale a pena aprender antes de trabalhar no Marvin). Tais classes são geradas automaticamente pelo Eclipse, por isso inclusive às vezes só de trazer o Marvin pro seu computador pode gerar alterações no repositório que o git vai querer incluir no _commit_ (mais sobre isso depois);
+
+* `src/main/resources` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/resources/): pasta que contém arquivos que fazem parte da base de código (_classpath_) do Marvin, porém não são classes Java e, portanto, não ficam em `src/main/java`. Por exemplo, encontram-se ali a [configuração do AdminFaces](https://adminfaces.github.io/docs/latest/#configuration) (`admin-config.properties`), dados a serem inseridos no sistema durante sua instalação (arquivos na pasta `marvin/installSystem`), _templates_ das mensagens enviadas por e-mail pelo Marvin (na pasta `marvin/mailer`, separados por língua), frases ditas pelo Marvin na página inicial (arquivo `marvin/quotes.txt`) e a configuração do JPA (arquivo `META-INF/persistence.xml`);
+
+* `src/main/webapp` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/main/webapp/): pasta que contém as páginas XHTML e demais recursos Web (imagens, scripts, folhas de estilo, etc.). Na raiz, encontram-se as páginas inicial (`index.xhtml`) e de login (`login.xhtml`) e uma série de pastas. A pasta `WEB-INF` contém os arquivos de configuração e _templates_ [Facelets](https://docs.oracle.com/javaee/6/tutorial/doc/gijtu.html). A pasta `resources` serve para agrupar os recursos Web citados acima e pode ser organizada em bibliotecas de recursos (conforme explicado [neste tutorial](https://mkyong.com/jsf2/resources-library-in-jsf-2-0/), também interessante conhecer). As demais pastas se referem aos diferentes módulos do Marvin (`admin`, `core`, `research`, ...) e contém as páginas de cada módulo organizadas por funcionalidade (caso de uso). Por exemplo, as páginas relativas à funcionalidade de troca de senha ficam em `core/changePassword`;
+
+* `src/test/java` [:link:](https://github.com/dwws-ufes/marvin/tree/master/src/test/java/): pasta que contém os testes automatizados, explicados em detalhes em [outra seção deste manual](Manual-do-Desenvolvedor-–-Organização-dos-Testes);
+
+* `target`: pasta gerada pelo Maven, contém classes compiladas e outros arquivos referentes ao processo de construção da aplicação, feito automaticamente por ele. Portanto, este diretório não é enviado ao repositório.
+
+Além destes arquivos e pastas, há alguns arquivos ocultos: o `.gitignore` do Git e os demais arquivos que começam com o caractere `.`, contendo configurações do projeto Eclipse.
+
+Falando no Eclipse, concluimos esta parte do manual com a visão _Project Explorer_, que organiza a estrutura descrita acima de uma forma mais amigável, conforme mostra a figura abaixo:
+
+[[images/Arquitetura-e-Organizacao-do-Projeto-eclipse.png]]
+
+As configurações do `src/main/webapp/WEB-INF/web.xml` podem ser vistas no item _Deployment Descriptor: marvin_; a configuração do JPA `src/main/resources/META-INF/persistence.xml` encontra-se abaixo de _JPA Content_; com exceção da pasta com as páginas/recursos Web, todas as páginas de código-fonte encontram-se abaixo de _Java Resources_; já a pasta `src/main/webapp` encontra-se abaixo de _Deployed Resources_.
 
 
 :arrow_right: [Implementação: convenções de código](Manual-do-Desenvolvedor-–-Convenções-de-Código)
