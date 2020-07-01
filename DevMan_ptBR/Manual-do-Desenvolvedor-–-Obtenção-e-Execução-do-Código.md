@@ -138,6 +138,6 @@ Fique à vontade para explorar o Marvin e utilizar as funcionalidades existentes
 A partir de agora você pode adicionar e modificar código no Marvin. Porém, antes de fazê-lo, continue lendo este manual para aprender sobre a arquitetura do sistema, convenções de código, fluxo do controle de versão (criação de ramos para desenvolvimento colaborativo organizado), escrita de testes, etc.
 
 
-:arrow_right: [Implementação: arquitetura e organização do projeto](Manual-do-Desenvolvedor-–-Arquitetura-e-Convenções-de-Código)
+:arrow_right: [Implementação: arquitetura e organização do projeto](Manual-do-Desenvolvedor-–-Arquitetura-e-Organização-do-Projeto)
 
 :arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)
