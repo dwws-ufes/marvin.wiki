@@ -35,11 +35,28 @@ O código-fonte deve ser comentado utilizando [JavaDoc](https://www.oracle.com/t
 
 No comentário JavaDoc da classe, sugere-se incluir a _tag_ `@author` com o nome do criador da classe e preferencialmente sua URL no GitHub.
 
-Além disso, métodos devem ser comentados internamente (comentários normais, não JavaDoc) de forma a auxiliar na leitura do código do método, sem exageros (um comentário por linha de código) mas também sem deixar sem comentário algum um método com muitas linhas de código.
+Além disso, métodos devem ser comentados internamente (comentários normais, não JavaDoc) de forma a auxiliar na leitura do código do método, sem exageros (ex.: um comentário por linha de código) mas também sem deixar sem comentário algum um método com muitas linhas de código.
 
 Por fim, se por algum motivo você não puder ou quiser documentar a classe naquele momento, utilize as tags Eclipse `TODO` ou `FIXME` (esta última para questões mais graves), que depois podem ser acessadas na visão _Markers_, na categoria _Java Task_.
 
 Como exemplo das recomendações acima, veja a classe `InstallSystemServiceBean` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/application/InstallSystemServiceBean.java).
+
+
+## Registros de eventos (_logging_)
+
+Outra convenção do Marvin é o uso da API `java.util.logging` para registro de eventos (_logging_). A classe `InstallSystemServiceBean` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/application/InstallSystemServiceBean.java) também serve de exemplo neste caso. Um `Logger` [:link:](https://docs.oracle.com/en/java/javase/13/docs/api/java.logging/java/util/logging/Logger.html) deve ser criado como uma constante privativa da classe e com base em seu nome canônico. Ao implementar um determinado método, incluir mensagens de _log_ utilizando o nível (`Level` [:link:](https://docs.oracle.com/en/java/javase/13/docs/api/java.logging/java/util/logging/Level.html)) apropriado (para mais detalhes, veja [a documentação]((https://docs.oracle.com/en/java/javase/13/docs/api/java.logging/java/util/logging/Level.html)) do tipo enumerado `Level`):
+
+* `SEVERE`: indica uma falha séria (prioridade mais alta entre os níveis);
+* `WARNING`: indica um potencial problema;
+* `INFO`: mensagens de informação (geralmente este nível é o limite do que vai pro console);
+* `CONFIG`: mensagens relativas à configuração interna do sistema;
+* `FINE`: mensagens de rastreamento detalhado;
+* `FINER`: mensagens de rastreamento detalhado, ainda mais específicas;
+* `FINEST`: mensagens de rastreamento detalhado, mais específicas de todas (prioridade mais baixa entre os níveis).
+
+No exemplo, o nível `INFO` é usado para indicar que a funcionalidade de instalação do sistema foi chamada, o nível `SEVERE` foi usado no caso das exceções não recuperáveis e os níveis `FINE` e `FINER` são usados para registrar os diferentes passos que compõem esta funcionalidade.
+
+A camada (pacote) que você está desenvolvendo também afeta os níveis de _logging_ utilizados. No controlador, as mensagens de _logging_ usam níveis de prioridade mais baixos (ex.: `FINEST` para indicar os diferentes passos que compõem os métodos) do que no _back-end_ (aplicação e persistência).
 
 
 :arrow_right: [Implementação: como organizar seus testes](Manual-do-Desenvolvedor-–-Organização-dos-Testes)

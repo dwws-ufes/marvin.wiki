@@ -14,7 +14,9 @@ Listamos abaixo os passos que devem ser seguidos por desenvolvedores(as) que aca
 
 7. Apesar de já ser possível começar a escrever código pro Marvin, é preciso antes obter algumas informações importantes para a fase de implementação. Comece aprendendo sobre [arquitetura e organização do projeto](Manual-do-Desenvolvedor-–-Arquitetura-e-Organização-do-Projeto);
 
-8. (Em construção)
+8. Em seguida, veja quais [convenções de código](Manual-do-Desenvolvedor-–-Convenções-de-Código) foram definidas para o projeto, incluindo o uso do inglês, formatação de código, documentação (comentários) e _logging_;
+
+9. (Em construção)
 
 :arrow_up: [Voltar ao índice](Manual-do-Desenvolvedor)
 
