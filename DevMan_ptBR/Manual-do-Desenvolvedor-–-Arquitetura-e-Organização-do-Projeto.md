@@ -24,6 +24,8 @@ Para explicar em mais detalhes como os diversos componentes se conectam, formand
 
 [[images/Arquitetura-e-Organizacao-do-Projeto-pacotes.png]]
 
+### Classes de domínio
+
 Geralmente começamos a implementação pelas classes que representam o domínio do problema, ou seja, o pacote `domain`. Na funcionalidade de troca de senha, a classe de domínio envolvida é a classe `Academic` [:link:](https://github.com/dwws-ufes/marvin/blob/031fb56fdcbda520883dea0008c4123d6d5499b5/src/main/java/br/ufes/informatica/marvin/core/domain/Academic.java), que representa um usuário do sistema (**Nota:** nos exemplos de código abaixo não incluiremos os _imports_ e removeremos também partes não relevantes do código, indicado por `/* ... */` ao final da classe):
 
 ```java
@@ -52,6 +54,8 @@ public class Academic extends Person {
 ```
 
 Conforme a arquitetura mostrada anteriormente, as classes do pacote `domain` são _Entities_ (vide a anotação `@Entity` na classe `Academic`), ou seja, classes que possuem mapeamento objeto/relacional para que o **JPA** possa efetuar sua persistência. Usuários (acadêmicos) no Marvin se identificam por e-mail (`email`) e senha (`password`) e utilizam o atributo `passwordCode` na funcionalidade de troca de senha. É importante ressaltar que `Academic` herda de `Person`, que herda de `PersistentObjectSupport` do JButler, sobre o qual você já deve ter aprendido quando fez o [exercício JButler](Manual-do-Desenvolvedor-–-Exercício-JButler) incluído neste manual.
+
+### Classes de persistência
 
 Para cada classe de domínio que precisarmos efetuar operações de persistência em nossa lógica de negócios, criaremos um DAO, ou _Data Access Object_. No Marvin, DAOs são _Stateless Enterprise Java Beans (EJB)_ compostos por uma interface local (acessível apenas pelo próprio código do Marvin) e uma implementação. Seguindo, então, para o pacote `persistence` do módulo `core`, temos a interface `AcademicDAO` [:link:](https://github.com/dwws-ufes/marvin/blob/031fb56fdcbda520883dea0008c4123d6d5499b5/src/main/java/br/ufes/informatica/marvin/core/persistence/AcademicDAO.java):
 
@@ -127,6 +131,8 @@ public class AcademicJPADAO extends BaseJPADAO<Academic> implements AcademicDAO 
 ```
 
 Como parte do [exercício JButler](Manual-do-Desenvolvedor-–-Exercício-JButler), você também já deve ter aprendido sobre a superinterface `BaseDAO` e a superclasse `BaseJPADAO`, que trazem uma série de funcionalidades básicas aos DAOs. Os métodos `getEntityManager()` e `getOrderList()` tem a ver com essa herança do JButler. Já o método `retrieveByEmail()` existe para que seja implementado o login: dado um e-mail, retorna o acadêmico correspondente (ou lança `PersistentObjectNotFoundException` se não há cadastro com o e-mail especificado). Finalmente, `retrieveByPasswordCode()` será usado pela funcionalidade de troca de senha, como será explicado a seguir.
+
+### Páginas Web
 
 Implementada a classe de domínio e o seu DAO, vamos para o outro extremo da arquitetura e apresentar as páginas Web que permitem que o usuário acesse a funcionalidade de troca de senha (pacote `View`). Um link para esta funcionalidade encontra-se na página de _login_. Em _Deployed Resources_, abra `webapp/login.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/login.xhtml): e veja em uma de suas últimas linhas o link:
 
@@ -224,7 +230,9 @@ A página é uma composição Facelets, nos mesmos moldes do que é feito [na pa
 
 No corpo da página, podemos ver que a mesma página serve em dois momentos diferentes analisando as _tags_ `<h:panelGroup />`, mais especificamente quais são as condições para que esses paineis sejam renderizados (parâmetro `rendered`). O primeiro painel é renderizado quando não há um código válido (`not changePasswordController.validCode`) enquanto o segundo é o contrário (`changePasswordController.validCode`). Tais expressões se referem ao controlador associado a esta funcionalidade, que apresentaremos mais abaixo. Por enquanto basta saber que quando chegamos à página a partir do link na página de login, ainda não há código e, portanto, `validCode` é falso e o primeiro painel é mostrado.
 
-Neste painel, há um formulário que é construído com base em outros _templates_ do Facelets: `/WEB-INF/templates/form.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/form.xhtml), `/WEB-INF/templates/formfield.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formfield.xhtml) e `/WEB-INF/templates/formbuttonpanel.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formbuttonpanel.xhtml). Isso serve para padronizar o visual dos formulários em todo o sistema, assim a página se concentra em quais campos existem e não em como eles devem ser apresentados. O formulário contém um único campo para que o visitante digite seu e-mail, além de um botão para cancelar a troca de senha (volta para o _login_) e um para continuar a troca de senha. 
+Neste painel, há um formulário que é construído com base em outros _templates_ do Facelets: `/WEB-INF/templates/form.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/form.xhtml), `/WEB-INF/templates/formfield.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formfield.xhtml) e `/WEB-INF/templates/formbuttonpanel.xhtml` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/webapp/WEB-INF/templates/formbuttonpanel.xhtml). Isso serve para padronizar o visual dos formulários em todo o sistema, assim a página se concentra em quais campos existem e não em como eles devem ser apresentados. O formulário contém um único campo para que o visitante digite seu e-mail, além de um botão para cancelar a troca de senha (volta para o _login_) e um para continuar a troca de senha.
+
+### Classes de controle
 
 Neste momento, precisamos apresentar o controlador associado à funcionalidade de troca de senha, a classe `ChangePasswordController` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/controller/ChangePasswordController.java), no pacote `br.ufes.informatica.marvin.core.controller`, para depois falar da relação entre `View` e `Controller`:
 
@@ -268,6 +276,8 @@ public class ChangePasswordController extends JSFController {
 No formulário, o campo do e-mail possui como `value` a expressão `#{changePasswordController.email}`, o que faz com que o JSF chame o método `setEmail()` no controlador e armazene o valor digitado no formulário no atributo `email` do objeto `ChangePasswordController`. Analogamente, o botão `resetButton` possui como `action` a expressão `#{changePasswordController.resetPassword}`, o que significa que o método `resetPassword()` do objeto controlador será chamado quando o visitante clicar no botão. Assim, portanto, se dá a relação entre `View` (a página XHTML) e `Controller` (a instância da classe controladora).
 
 O controlador então chama serviços das classes de aplicação, estabelecendo a relação unidirecional entre `Controller` e `Application`. No exemplo em questão, uma instância da classe de aplicação é injetada como atributo do controlador (`changePasswordService`), que chama o método `resetPassword()` passando o e-mail que chegou do formulário. O resultado é exibido de volta na página XHTML por meio de uma mensagem de informação (`addGlobalI18nMessage()` é um método oferecido pelo JButler), mostrando que a relação entre `View` e `Controller` é bidirecional.
+
+### Classes de aplicação
 
 Finalizando a arquitetura, chegamos ao seu ponto central, o pacote `Application` e sua relação com `Domain` e `Persistence`. Em `br.ufes.informatica.marvin.core.application` temos a classe de aplicação responsável pelo serviço de troca de senha implementada da mesma forma que os DAOs no pacote `Persistence`, ou seja, um _Stateless EJB_ composto por uma interface local e uma implementação. Apresentamos primeiro a interface `ChangePasswordService` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/application/ChangePasswordService.java):
 
@@ -327,6 +337,8 @@ public class ChangePasswordServiceBean implements ChangePasswordService {
 A implementação de `resetPassword()` ilustra as relações unidirecionais que o pacote `Application` tem com `Domain` (um objeto da classe de domínio `Academic` é manipulado) e com `Persistence` (o DAO relativo a esta classe de domínio é usado para recuperar o objeto que é manipulado). Além de atribuir um código aleatório (`UUID.randomUUID()`) ao acadêmico cujo e-mail foi informado pelo usuário, a classe de aplicação dispara um evento que faz uma outra classe [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/application/Mailer.java) do mesmo pacote enviar um e-mail com base em um _template_ para o e-mail informado, incluindo o código gerado, o que permite ao usuário do sistema redefinir sua senha. Qualquer exceção, neste caso, é ignorada pois não queremos informar ao visitante se o e-mail inserido está ou não nas bases de dados do Marvin, visto que ele pode estar sondando se uma terceira pessoa está cadastrada ou não.
 
 Falando em exceções, na arquitetura do Marvin existe um pacote específico para exceções que representam cursos alternativos nos cenários/casos de uso do sistema. O método `resetPassword()` não utiliza nenhuma exceção deste tipo (`PersistentObjectNotFoundException` e `MultiplePersistentObjectsFoundException` são exceções ligadas ao pacote `Persistence` e vem do JButler), mas os outros dois métodos desse EJB de aplicação fazem referência a `InvalidPasswordCodeException` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/exceptions/InvalidPasswordCodeException.java), que representa o cenário em que alguém tenta prosseguir com o processo de troca de seha com um código inválido.
+
+### Resumo
 
 Em resumo, temos as seguintes relações entre as camadas da arquitetura do Marvin:
 
