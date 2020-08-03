@@ -30,15 +30,15 @@ Apresentada a visão geral do Scrum e de sua aplicação no projeto Marvin, desc
 
 1. O primeiro passo é o cadastro das atividades a serem realizadas. Estas serão cadastradas na lista chamada **Backlog** pelo **PO**. As atividades no Trello são representadas por cartões, como mostra a figura abaixo. As atividades devem ser registradas como **histórias de usuário** (_user stories_) e representam os requisitos do sistema;
 
-[[images/DevMan-Management-Scrum-Backlog.png]]
+[[images/Scrum-Backlog.png]]
 
 2. Na reunião de **planejamento da sprint**, as atividades a serem incluídas na **sprint** são escolhidas, com participação de todos (**PO**, **SM** e **desenvolvedores**). Selecionada uma atividade, seu cartão será movido da lista **Backlog** para a lista **Sprint**. O **SM** registra qual(is) **desenvolvedor(es)** participará(ão) de cada tarefa, sendo interessante designar um como responsável, caso mais de um **desenvolvedor** participe de uma tarefa. É possível clicar em um cartão para ver suas demais informações, como membros participantes, descrição do cartão, anexos, etc., como mostra a figura abaixo;
 
-[[images/DevMan-Management-Scrum-Card-Details.png]]
+[[images/Scrum-Card-Details.png]]
 
 3. Após o início de uma **sprint**, o **desenvolvedor** responsável pela atividade poderá editar o cartão da mesma conforme necessário. Por exemplo, caso queira quebrar a atividade em tarefas, pode-se criar um _checklist_. Noutro exemplo, após desenvolver determinada funcionalidade, poderá registrá-la no cartão, por meio de algum link ou anexo. Também é possível fazer comentários sobre o desenvolvimento da atividade em curso. A figura abaixo mostra exemplos de comentários em uma atividade;
 
-[[images/DevMan-Management-Scrum-Card-Comments.png]]
+[[images/Scrum-Card-Comments.png]]
 
 4. Finalizada determinada atividade, o **desenvolvedor** responsável deverá mover o cartão da atividade da lista **Sprint** para a lista **Pronto para validação**. Existem duas formas de mover o cartão: a primeira é arrastando com o mouse, a segunda é clicando em _Mover_ no canto inferior direito e selecionando a lista de destino. Na lista **Pronto para validação**, o **PO** irá avaliar a atividade que foi desenvolvida no **Sprint** para verificar se está tudo certo ou se algo precisa ser (re)feito. Portanto, é importante que nesse cartão sejam colocadas as informações de forma mais completa possível (link para os arquivos, como testá-los, etc.), para que possam ser validados;
 

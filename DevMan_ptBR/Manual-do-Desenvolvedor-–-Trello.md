@@ -11,7 +11,7 @@ O Marvin utiliza o Trello como ferramenta de gerência do projeto. Seguem abaixo
 
 Ao ter acesso ao quadro do Marvin, você verá uma tela parecida com a da figura abaixo.
 
-[[images/DevMan-Management-Trello-Overview.png]]
+[[images/Trello-Overview.png]]
 
 Na figura, podemos perceber como os cartões auxiliam na organização das tarefas. Cartões podem ser criados em uma lista, atribuídos a determinados membros do projeto, ter em seu conteúdo as informações necessárias para realização da tarefa e ser transferido para outras listas para indicar progresso na conclusão da tarefa. Tal procedimento, no entanto, segue o método de gerência de projeto escolhido para o Marvin, o Scrum, que será explicado na sequência do manual.
 
