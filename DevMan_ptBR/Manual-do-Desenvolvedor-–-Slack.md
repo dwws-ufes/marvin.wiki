@@ -9,7 +9,7 @@ No Slack, discute-se a respeito de decisões sobre o projeto, datas de reuniões
 
 Após acessar pela primeira vez, percebe-se que a plataforma é bem intuitiva. Os grupos e os participantes encontram-se do lado esquerdo, enquanto o chat acontece do lado direito, conforme a figura abaixo.
 
-[[images/Slack-Overview.png]]
+[[images/Slack-visao-geral.png]]
 
 Feito esses passos, você já estará apto a se comunicar com os participantes, clicando em seus nomes na parte esquerda da tela, ou ler/escrever em algum canal. Estes são os canais padrão do projeto Marvin:
 
