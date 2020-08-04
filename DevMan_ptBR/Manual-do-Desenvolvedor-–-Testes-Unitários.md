@@ -1,4 +1,4 @@
-A realização de testes é uma boa prática para garantir a integridade da aplicação. Nesta seção do manual, iremos exemplificar alguns testes unitários que validam funções existentes no Marvin. Em alguns desses testes, uma validação mais simples pode ser suficiente, entretanto, algumas funções irão demandar uso de algumas técnicas específicas, como por exemplo o uso de _mocks_.
+A realização de testes é uma boa prática para garantir a integridade da aplicação. Nesta seção do manual, focaremos nos **testes unitários** e iremos exemplificar como eles validam código existente no Marvin. Em alguns desses testes, uma validação mais simples pode ser suficiente, entretanto, alguns métodos irão demandar uso de algumas técnicas específicas, como por exemplo o uso de _mocks_.
 
 Os testes unitários, como o próprio nome indica, focam numa única unidade de código, ou seja, uma única classe. Idealmente, você tem um teste para cada método significativamente complexo de cada classe do seu sistema. Desta maneira, se alguém faz alguma alteração em alguma classe e isso compromete o funcionamento de um destes métodos, os testes indicam imediatamente uma falha que deve ser corrigida. Simularemos esta situação ao longo desta seção do manual.
 
@@ -12,17 +12,17 @@ Para nos auxiliar na criação de testes, utilizaremos os frameworks [JUnit](htt
 
 Antes de começar a implementar testes, é preciso primeiro saber que há uma pasta de código-fonte (_Source Folder_, como o Eclipse chama) separada para testes, localizada no diretório `src/test/java`. Dentro desta pasta, os testes ficam no mesmo pacote das classes que estão sendo testadas. Como não pode ter duas classes com mesmo nome qualificado (pacote + classe), há uma convenção de incluir o termo `Test` no nome da classe de teste.
 
-Assim, por exemplo, em `src/main/java` há a classe DAO `br.ufes.informatica.marvin.core.persistence.AcademicJPADAO` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/persistence/AcademicJPADAO.java). Para testá-la, em `src/test/java` há a classe `br.ufes.informatica.marvin.core.persistence.AcademicJPADAOTest` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/core/persistence/AcademicJPADAOTest.java).
+Assim, por exemplo, em `src/main/java` há a classe de domínio `br.ufes.informatica.marvin.research.domain.Venue` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/research/domain/Venue.java). Para testá-la, em `src/test/java` há a classe `br.ufes.informatica.marvin.research.domain.VenueTest` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/research/domain/VenueTest.java).
 
-Para executar os testes, basta clicar com o botão direito numa classe de testes e escolher a opção _Run As > JUnit Test_. Você pode também executar todos os testes de um mesmo pacote clicando com o botão direito no pacote e escolhendo esta opção, bem como executar todos os testes do projeto inteiro clicando com o botão direito na pasta `src/test/java` ou na raiz do projeto e escolher esta mesma opção. O resultado da execução dos testes é exibido na visão _JUnit_.
+Para executar os testes, basta clicar com o botão direito numa classe de testes e escolher a opção _Run As > JUnit Test_. Você pode também executar todos os testes de um mesmo pacote clicando com o botão direito no pacote e escolhendo esta opção, bem como executar todos os testes do projeto inteiro clicando com o botão direito na pasta `src/test/java` ou na raiz do projeto e escolher esta mesma opção. O resultado da execução dos testes é exibido na visão _JUnit_, que será exemplificada a seguir.
 
 
 
 ## Testando as classes de domínio
 
-Na camada de domínio, criaremos o teste mais simples do manual. Testaremos o método `setCategory(String)` da classe `Venue` [:link](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/research/domain/Venue.java), que faz parte do módulo `research`, como mostram a figura e o código-fonte abaixo:
+Na camada de domínio, criaremos o teste mais simples do manual. Testaremos o método `setCategory(String)` da classe `Venue` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/research/domain/Venue.java), que faz parte do módulo `research`, como mostram a figura e o código-fonte abaixo:
 
-[[images/Organizacao-dos-Testes-pacote-dominio.png]]
+[[images/Testes-Unitarios-pacote-dominio.png]]
 
 ```java
 package br.ufes.informatica.marvin.research.domain;
@@ -42,13 +42,13 @@ public class Venue extends PersistentObjectSupport implements Comparable<Venue> 
 
 Como podemos ver, a classe `Venue` encontra-se no pacote `br.ufes.informatica.marvin.research.domain`. O primeiro passo para se criar um teste é criar um pacote com esse mesmo nome no diretório de código-fonte de testes, caso ele já não exista: clique com o botão direito em `src/test/java`, escolha a opção _New > Package_, use como nome do pacote `br.ufes.informatica.marvin.research.domain` e clique _Finish_. Como resultado, temos o pacote criado:
 
-[[images/Organizacao-dos-Testes-pacote-testes.png]]
+[[images/Testes-Unitarios-pacote-testes.png]]
 
 Com o pacote criado na pasta de testes, podemos criar a classe que conterá os testes unitários. Para isso, clique com o botão direito no pacote `br.ufes.informatica.marvin.research.domain`, escolha _New > Class_, dê o nome `VenueTest` à nova classe e clique _Finish_.
 
-[[images/Organizacao-dos-Testes-classe-testes.png]]
+[[images/Testes-Unitarios-classe-testes.png]]
 
-Com a classe criada, podemos enfim escrever nossos testes unitários. Como a classe `Venue` não possui nenhuma dependência de alguma outra classe que faça acesso a banco de dados ou alguma função mais complexa, não será necessário utilizarmos objetos _mock_, apenas os recursos do JUnit serão suficientes. Implementamos, então, dois testes simples na classe `VenueTest` [:link](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/research/domain/VenueTest.java):
+Com a classe criada, podemos enfim escrever nossos testes unitários. Como a classe `Venue` não possui nenhuma dependência de alguma outra classe que faça acesso a banco de dados ou alguma função mais complexa, não será necessário utilizarmos objetos _mock_, apenas os recursos do JUnit serão suficientes. Implementamos, então, dois testes simples na classe `VenueTest` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/research/domain/VenueTest.java):
 
 ```java
 package br.ufes.informatica.marvin.research.domain;
@@ -77,7 +77,7 @@ public class VenueTest {
 }
 ```
 
-Primeiramente, precisamos criar o objeto `Venue`, que será o responsável por chamar o método que queremos testar. Isso é feito no método `setup()`, anotado com a _tag_ `@Before`. Esta _tag_ indica que o método anotado por ela será executado antes de cada cenário de teste. Na função apenas inicializamos nosso objeto para ser usado nos cenários.
+Primeiramente, precisamos criar o objeto `Venue`, que será o responsável por chamar o método que queremos testar. Isso é feito no método `setup()`, anotado com a _tag_ `@Before`. Esta _tag_ indica que o método anotado por ela será executado antes de cada cenário de teste. No método apenas inicializamos nosso objeto para ser usado nos cenários.
 
 A tag `@Test` indica que o método anotado por ela é um cenário de teste. Podem existir quantos cenários forem necessários em uma mesma classe de teste. A convenção é começar o nome dos métodos de teste com o prefixo `test` e seguir com o que acontece naquele cenário, preferencialmente referenciando o nome do método que está sendo testado, como pode ser visto na listagem acima. Na sequência, vamos analisar os dois cenários criados nesta classe de teste.
 
@@ -87,7 +87,7 @@ O segundo cenário (`testSetCategoryToJournal()`) é análogo, se baseando no co
 
 Ao executar o teste (clicando com o botão direito na classe e escolhendo _Run as > JUnit Test_), a visão _JUnit_ deverá abrir com a resposta sobre a validação dos dois testes incluídos nesta classe:
 
-[[images/Organizacao-dos-Testes-resultado-testes-sucesso.png]]
+[[images/Testes-Unitarios-resultado-testes-sucesso.png]]
 
 A barra verde indica que todos os nosso cenários passaram. Cada cenário também possui um ícone próprio indicando sua validade.
 
@@ -104,19 +104,11 @@ public void setCategory(String category) {
 
 Da próxima vez que executarmos os testes unitários, obteremos uma falha no primeiro cenário da classe `VenueTest`, nos indicando que nossa última ação inseriu um problema na base de código do Marvin:
 
-[[images/Organizacao-dos-Testes-resultado-testes-falha.png]]
+[[images/Testes-Unitarios-resultado-testes-falha.png]]
 
-A aba _Failure Trace_ indicará o que houve de errado com os testes. Em nosso caso, era esperado o valor `CONFERENCE`, mas o valor encontrado foi `JOURNAL`, pois para qualquer _string_ diferente de `"Conferense"` (erro inserido propositalmente na classe `Venue`) faz com que o valor atribuído ao atributo `category` seja `VenueCategory.JOURNAL`.
+A aba _Failure Trace_ indicará o que houve de errado com os testes. Em nosso caso, era esperado o valor `CONFERENCE`, mas o valor encontrado foi `JOURNAL`, pois para qualquer _string_ diferente de `"Conference"` (ex.: `"Conference"`, erro inserido propositalmente na classe `Venue`) faz com que o valor atribuído ao atributo `category` seja `VenueCategory.JOURNAL`.
 
-Note que a classe de testes não estende nenhuma outra classe, porém utiliza o método `assertEquals()` do JUnit como se fosse dela. Na verdade, este método pertence à classe `org.junit.Assert` e está sendo importado de forma estática (`import static org.junit.Assert.assertEquals;`), como pode ser visto no código completo da classe `VenueTest` [:link](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/research/domain/VenueTest.java). Alguns detalhes das classes são omitidos nas listagens de código do manual.
-
-
-
-## Testando as classes de persistência
-
-As classes de persistência no Marvin são DAOs que apenas isolam código de acesso a dados num local centralizado (por classe de domínio), sem lógica de negócio, que deve estar em outra camada (pacotes de aplicação e domínio). Sendo assim, [não faz sentido fazer testes unitários em DAOs](https://stackoverflow.com/a/10012781/361343).
-
-No futuro, podemos investir esforços em criar [testes de integração para os DAOs](https://stackoverflow.com/a/9807665/361343), criando uma base de dados falsa com alguns dados predefinidos, efetuando as consultas e verificando se o resultado é o que esperamos.
+Note que a classe de testes não estende nenhuma outra classe, porém utiliza o método `assertEquals()` do JUnit como se fosse dela. Na verdade, este método pertence à classe `org.junit.Assert` e está sendo importado de forma estática (`import static org.junit.Assert.assertEquals;`), como pode ser visto no código completo da classe `VenueTest` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/research/domain/VenueTest.java). Alguns detalhes das classes são omitidos nas listagens de código do manual.
 
 
 
@@ -219,7 +211,7 @@ A _tag_ `@Mock` indica que abaixo dela será declarado um objeto _mock_, no exem
 
 A _tag_ `@InjectMocks` indica que abaixo dela será declarada a classe que queremos testar. Uma instância real da classe será criada e serão injetadas dependências em todos os objetos _mock_ declarados. Portanto também não é necessário instanciar este objeto.
 
-É importante ressaltar que as exceções lançadas no método que queremos testar (`ChangePasswordServiceBean.setNewPassword()`) também devem ser passadas para o método de teste (`ChangePasswordServiceBeanTest.testSuccessfullyChangePassword()`), assim como as possíveis exceções de chamadas de funções dentro da implementação. Assim, podemos evitar erros do tipo _unhandled exception_ no JUnit.
+É importante ressaltar que as exceções lançadas no método que queremos testar (`ChangePasswordServiceBean.setNewPassword()`) também devem ser passadas para o método de teste (`ChangePasswordServiceBeanTest.testSuccessfullyChangePassword()`), assim como as possíveis exceções de chamadas de métodos dentro da implementação. Assim, podemos evitar erros do tipo _unhandled exception_ no JUnit.
 
 No método que queremos testar, um objeto do tipo `Academic` é recuperado através do seu `passwordCode`. O `passwordCode` é um código aleatório e temporário, servindo apenas no escopo do próprio método (e anulado logo em seguida). Após isso, é gerada uma senha em MD5 e atribuída ao academico (mais especificamente, seu atributo `password`), que é posteriormente salvo no banco de dados.
 
@@ -246,7 +238,7 @@ No método que queremos testar, um objeto do tipo `Academic` é recuperado atrav
   String expectedPassword = TextUtils.produceBase64EncodedMd5Hash(password);
 ```
 
-4. Dentro do método que queremos testar, uma requisição ao banco de dados é realizada e é retornado um objeto do tipo `Academic`. O objeto responsável por chamar essa função é o `academicDAO`. Mas no nosso caso, não temos um banco de dados, mas podemos dizer ao nosso programa o que fazer quando a função `retrieveByPasswordCode()` for chamada pelo `academicDAO`, que no em nosso teste, é um _mock_. O parâmetro passado ao método `when()` indica qual método chamado pela classe que está sendo testada queremos tratar. Já o parâmetro passado dentro de `thenReturn()` é o objeto que o _mock_ irá retornar, fingindo ser um `AcademicDAO` de verdade. Neste caso, é o próprio objeto que criamos em nosso cenário de teste:
+4. Dentro do método que queremos testar, uma requisição ao banco de dados é realizada e é retornado um objeto do tipo `Academic`. O objeto responsável por chamar esse método é o `academicDAO`. Mas no nosso caso, não temos um banco de dados, mas podemos dizer ao nosso programa o que fazer quando o método `retrieveByPasswordCode()` for chamada pelo `academicDAO`, que no em nosso teste, é um _mock_. O parâmetro passado ao método `when()` indica qual método chamado pela classe que está sendo testada queremos tratar. Já o parâmetro passado dentro de `thenReturn()` é o objeto que o _mock_ irá retornar, fingindo ser um `AcademicDAO` de verdade. Neste caso, é o próprio objeto que criamos em nosso cenário de teste:
 
 ```java
   when(academicDAO.retrieveByPasswordCode(passwordCode)).thenReturn(academic);
@@ -266,7 +258,7 @@ No método que queremos testar, um objeto do tipo `Academic` é recuperado atrav
   verify(academicDAO, times(1)).save(academic);
 ```
 
-O primeiro `assertEquals()` irá validar que a senha esperada foi devidamente atribuida ao objeto `academic`. Já o segundo, validará se o `passwordCode` desse `academic` é nulo, pois é o que acontece no método original após uma bem-sucedida troca de senha. Por fim, o `verify()` é responsável por validar se algum objeto chamou algum método. A função `times()` é opcional e serve para indicar a quantidade de chamadas que queremos verificar. No nosso caso, queremos verificar que o método `save()` foi chamado apenas uma única vez.
+O primeiro `assertEquals()` irá validar que a senha esperada foi devidamente atribuida ao objeto `academic`. Já o segundo, validará se o `passwordCode` desse `academic` é nulo, pois é o que acontece no método original após uma bem-sucedida troca de senha. Por fim, o `verify()` é responsável por validar se algum objeto chamou algum método. O método `times()` é opcional e serve para indicar a quantidade de chamadas que queremos verificar. No nosso caso, queremos verificar que o método `save()` foi chamado apenas uma única vez.
 
 Ao executar este teste, ele passa pois a classe sendo testada faz o seu trabalho corretamente.
 
@@ -459,6 +451,14 @@ Logo após a chamada deste método, podemos acessar a variável `validatedPasswo
 Como pode ser visto na linha acima, o valor é armazenado na variável `expectedPasswordCode`, para podermos usa-lo em fins de validação, na última etapa do teste. Nesta última etapa, verificamos que  `expectedPasswordCode` recebeu seu devido valor na chamada do método de teste e que os objetos _mock_ realmente chamaram os métodos corretos e na quantidade de vezes corretas.
 
 O último cenário, implementado pelo método `testCheckCodeFailWithInvalidCode()`, tem como diferença o comportamento dos _mocks_ (é preciso apenas dizer que ao chamar o método da classe de aplicação será retornada uma exceção) e a avaliação ao final (`expectedPasswordCode` será nula, `isValidCode()` será `false` e a conversação não será iniciada, assim como acontece no segundo cenário).
+
+
+
+## Testando as classes de persistência
+
+As classes de persistência no Marvin são DAOs que apenas isolam código de acesso a dados num local centralizado (por classe de domínio), sem lógica de negócio, que deve estar em outra camada (pacotes de aplicação e domínio). Sendo assim, [não faz sentido fazer testes unitários em DAOs](https://stackoverflow.com/a/10012781/361343).
+
+No futuro, podemos investir esforços em criar [testes de integração para os DAOs](https://stackoverflow.com/a/9807665/361343), criando uma base de dados falsa com alguns dados predefinidos, efetuando as consultas e verificando se o resultado é o que esperamos.
 
 
 :arrow_right: [Implementação: desenvolvimento do front-end](Manual-do-Desenvolvedor-–-Desenvolvimento-do-Front-End)

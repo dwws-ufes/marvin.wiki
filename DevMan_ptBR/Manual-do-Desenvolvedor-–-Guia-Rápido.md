@@ -24,7 +24,7 @@ Apesar de já ser possível começar a escrever código pro Marvin, é preciso a
 
 2. Veja quais [convenções de código](Manual-do-Desenvolvedor-–-Convenções-de-Código) foram definidas para o projeto, incluindo o uso do inglês, formatação de código, documentação (comentários) e _logging_;
 
-3. Saiba como [escrever e organizar testes unitários](Manual-do-Desenvolvedor-–-Organização-dos-Testes) para que o código que você venha a desenvolver tenha uma alta cobertura de testes, aumentando a qualidade;
+3. Saiba como [escrever e organizar testes unitários](Manual-do-Desenvolvedor-–-Testes-Unitários) para contribuir com a qualidade e manutenibilidade do código que você venha a produzir;
 
 4. (Em construção)
 
