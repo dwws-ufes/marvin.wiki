@@ -211,7 +211,7 @@ A _tag_ `@Mock` indica que abaixo dela será declarado um objeto _mock_, no exem
 
 A _tag_ `@InjectMocks` indica que abaixo dela será declarada a classe que queremos testar. Uma instância real da classe será criada e serão injetadas dependências em todos os objetos _mock_ declarados. Portanto também não é necessário instanciar este objeto.
 
-É importante ressaltar que as exceções lançadas no método que queremos testar (`ChangePasswordServiceBean.setNewPassword()`) também devem ser passadas para o método de teste (`ChangePasswordServiceBeanTest.testSuccessfullyChangePassword()`), assim como as possíveis exceções de chamadas de métodos dentro da implementação. Assim, podemos evitar erros do tipo _unhandled exception_ no JUnit.
+É importante ressaltar que as exceções lançadas no método que queremos testar (`ChangePasswordServiceBean.setNewPassword()`) também devem ser declaradas (com a palavra-chave `throws`) no método de teste (`ChangePasswordServiceBeanTest.testSuccessfullyChangePassword()`), assim como as possíveis exceções de chamadas de métodos dentro da implementação. Assim, podemos evitar erros do tipo _unhandled exception_ no JUnit.
 
 No método que queremos testar, um objeto do tipo `Academic` é recuperado através do seu `passwordCode`. O `passwordCode` é um código aleatório e temporário, servindo apenas no escopo do próprio método (e anulado logo em seguida). Após isso, é gerada uma senha em MD5 e atribuída ao academico (mais especificamente, seu atributo `password`), que é posteriormente salvo no banco de dados.
 
@@ -238,7 +238,7 @@ No método que queremos testar, um objeto do tipo `Academic` é recuperado atrav
   String expectedPassword = TextUtils.produceBase64EncodedMd5Hash(password);
 ```
 
-4. Dentro do método que queremos testar, uma requisição ao banco de dados é realizada e é retornado um objeto do tipo `Academic`. O objeto responsável por chamar esse método é o `academicDAO`. Mas no nosso caso, não temos um banco de dados, mas podemos dizer ao nosso programa o que fazer quando o método `retrieveByPasswordCode()` for chamada pelo `academicDAO`, que no em nosso teste, é um _mock_. O parâmetro passado ao método `when()` indica qual método chamado pela classe que está sendo testada queremos tratar. Já o parâmetro passado dentro de `thenReturn()` é o objeto que o _mock_ irá retornar, fingindo ser um `AcademicDAO` de verdade. Neste caso, é o próprio objeto que criamos em nosso cenário de teste:
+4. Dentro do método que queremos testar, uma requisição ao banco de dados é realizada e é retornado um objeto do tipo `Academic`. O objeto responsável por chamar esse método é o `academicDAO`. Mas no nosso caso, não temos um banco de dados, mas podemos dizer ao nosso programa o que fazer quando o método `retrieveByPasswordCode()` for chamado pelo `academicDAO`, que no em nosso teste, é um _mock_. O parâmetro passado ao método `when()` indica qual método chamado pela classe que está sendo testada queremos tratar. Já o parâmetro passado dentro de `thenReturn()` é o objeto que o _mock_ irá retornar, fingindo ser um `AcademicDAO` de verdade. Neste caso, é o próprio objeto que criamos em nosso cenário de teste:
 
 ```java
   when(academicDAO.retrieveByPasswordCode(passwordCode)).thenReturn(academic);
@@ -260,7 +260,7 @@ No método que queremos testar, um objeto do tipo `Academic` é recuperado atrav
 
 O primeiro `assertEquals()` irá validar que a senha esperada foi devidamente atribuida ao objeto `academic`. Já o segundo, validará se o `passwordCode` desse `academic` é nulo, pois é o que acontece no método original após uma bem-sucedida troca de senha. Por fim, o `verify()` é responsável por validar se algum objeto chamou algum método. O método `times()` é opcional e serve para indicar a quantidade de chamadas que queremos verificar. No nosso caso, queremos verificar que o método `save()` foi chamado apenas uma única vez.
 
-Ao executar este teste, ele passa pois a classe sendo testada faz o seu trabalho corretamente.
+Como exercício, experimente executar este teste e observe o resultado. Insira propositalmente algum erro de lógica na classe `ChangePasswordServiceBean` e observe se o teste falha. Note que faltam cenários que não foram implementados nesta classe de testes (no momento da escrita do manual): e se o DAO lança uma exceção `PersistentObjectNotFoundException` ou `MultiplePersistentObjectsFoundException`? E se há problemas na codificação MD5 resultando em `NoSuchAlgorithmException` ou `UnsupportedEncodingException`? Estes também podem ser criados como exercício.
 
 
 
@@ -314,9 +314,9 @@ public class ChangePasswordController extends JSFController {
 }
 ```
 
-No método, percebemos que o objeto `changePasswordService` realiza um acesso ao banco de dados para recuperar um acadêmico específico. Portanto, esse objeto em nosso teste deverá ser um _mock_. Precisamos também, validar que o atributo `validatedPasswordCode` recebeu sua atribuição correta (`passwordCode`), porém, esse atributo é privado e devemos usar uma técnica específica para conseguir acessá-lo. Por fim, devemos verificar que a chamada do método `conversation.begin()` ocorreu, ou não, a depender da condição anteriormente imposta.
+No método, percebemos que o objeto `changePasswordService` realiza um acesso ao banco de dados para recuperar um acadêmico específico. Portanto, esse objeto em nosso teste deverá ser um _mock_. Precisamos também, validar que o atributo `validatedPasswordCode` recebeu sua atribuição correta (`passwordCode`), porém, esse atributo é privado e devemos usar uma técnica específica para conseguir acessá-lo. Também devemos verificar que a chamada do método `conversation.begin()` ocorreu, ou não, a depender da condição anteriormente imposta. Por fim, é preciso testar o cenário em que o `changePasswordService` retorna uma exceção indicando que o código especificado é inválido (`InvalidPasswordCodeException`).
 
-Criamos então o pacote `br.ufes.informatica.marvin.core.controller` na pasta de testes `src/test/java` e, dentro deste pacote, criamos a classe de testes `ChangePasswordServiceBeanTest` com um cenário de testes, conforme mostrado na listagem abaixo:
+Criamos então o pacote `br.ufes.informatica.marvin.core.controller` na pasta de testes `src/test/java` e, dentro deste pacote, criamos a classe de testes `ChangePasswordControllerTest` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/core/controller/ChangePasswordControllerTest.java) com três cenários de testes, conforme mostrado na listagem abaixo:
 
 ```java
 package br.ufes.informatica.marvin.core.controller;
@@ -456,9 +456,11 @@ O último cenário, implementado pelo método `testCheckCodeFailWithInvalidCode(
 
 ## Testando as classes de persistência
 
-As classes de persistência no Marvin são DAOs que apenas isolam código de acesso a dados num local centralizado (por classe de domínio), sem lógica de negócio, que deve estar em outra camada (pacotes de aplicação e domínio). Sendo assim, [não faz sentido fazer testes unitários em DAOs](https://stackoverflow.com/a/10012781/361343).
+As classes de persistência no Marvin são DAOs que apenas isolam código de acesso a dados num local centralizado (por classe de domínio), sem lógica de negócio, que deve estar em outra camada (pacotes de aplicação e domínio). Sendo assim, [não faz sentido fazer testes unitários em DAOs](https://stackoverflow.com/a/10012781/).
 
-No futuro, podemos investir esforços em criar [testes de integração para os DAOs](https://stackoverflow.com/a/9807665/361343), criando uma base de dados falsa com alguns dados predefinidos, efetuando as consultas e verificando se o resultado é o que esperamos.
+Como um experimento, criamos a classe `AcademicJPADAOTest` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/test/java/br/ufes/informatica/marvin/core/persistence/AcademicJPADAOTest.java) para testar métodos da classe `AcademicJPADAO` [:link:](https://github.com/dwws-ufes/marvin/blob/master/src/main/java/br/ufes/informatica/marvin/core/persistence/AcademicJPADAO.java). Se você abrir o código fonte desta classe de testes, no entanto, vai ver que a forma de testar se um DAO que utiliza a [API de Critérios do JPA](https://docs.oracle.com/javaee/6/tutorial/doc/gjitv.html) é testar cada passo da construção da consulta e fica muito similar ao código original sendo testado, o que realmente não tem muito propósito. Portanto, deixamos esta classe (`AcademicJPADAOTest`) apenas como exemplo, mas não é necessário criar testes unitários para seus DAOs.
+
+No futuro, podemos investir esforços em criar [testes de integração para os DAOs](https://stackoverflow.com/a/9807665/), criando uma base de dados falsa com alguns dados predefinidos, efetuando as consultas e verificando se o resultado é o que esperamos. No momento, no entanto, o Marvin está focado apenas em testes unitários.
 
 
 :arrow_right: [Implementação: desenvolvimento do front-end](Manual-do-Desenvolvedor-–-Desenvolvimento-do-Front-End)

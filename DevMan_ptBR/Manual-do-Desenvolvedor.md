@@ -15,7 +15,7 @@ Este manual é destinado a alunos(as), bolsistas e voluntários(as) que fazem pa
 * [Implementação: obtenção do código e execução do Marvin](Manual-do-Desenvolvedor-–-Obtenção-e-Execução-do-Código)
 * [Implementação: arquitetura e organização do projeto](Manual-do-Desenvolvedor-–-Arquitetura-e-Organização-do-Projeto)
 * [Implementação: convenções de código](Manual-do-Desenvolvedor-–-Convenções-de-Código)
-* [Implementação: como organizar seus testes](Manual-do-Desenvolvedor-–-Testes-Unitários)
+* [Implementação: escrevendo testes unitários](Manual-do-Desenvolvedor-–-Testes-Unitários)
 * [Implementação: desenvolvimento do front-end](Manual-do-Desenvolvedor-–-Desenvolvimento-do-Front-End)
 * [Implementação: fluxo de controle de versão](Manual-do-Desenvolvedor-–-Fluxo-de-Controle-de-Versão)
 
