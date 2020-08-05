@@ -1,6 +1,6 @@
 Bem-vindo ao Manual do Desenvolvedor do Marvin.
 
-O Marvin é um sistema de informação Web que agrega ferramentas que visam auxiliar em tarefas administrativas comuns no contexto de uma universidade, com base em nossa experiência no [DI/UFES](http://www.informatica.ufes.br). Seu desenvolvimento é ligado a projetos de extensão universitária, iniciados pelo [Projeto #523 PROEX/UFES](https://projetos.ufes.br/#/projetos/523/informacoes) e coordenados pelo [prof. Vítor E. Silva Souza](http://www.inf.ufes.br/~vitorsouza/).
+O Marvin é um sistema de informação Web que agrega ferramentas que visam auxiliar em tarefas administrativas comuns no contexto de uma universidade, com base em nossa experiência no [DI/UFES](http://www.informatica.ufes.br). Seu desenvolvimento é ligado a projetos de extensão universitária, iniciados pelo [Projeto #523](https://projetos.ufes.br/#/projetos/523/informacoes), apoiado pela [Pró-Reitoria de Extensão](http://proex.ufes.br) (PROEX/UFES), por intermédio do [Programa Integrado de Bolsas para Estudantes de Graduação da UFES – Programa de Extensão](http://proex.ufes.br/edital-pibex) (PIBEx) e coordenados pelo [prof. Vítor E. Silva Souza](http://www.inf.ufes.br/~vitorsouza/).
 
 Este manual é destinado a alunos(as), bolsistas e voluntários(as) que fazem parte do projeto Marvin e trabalham no desenvolvimento de algum de seus módulos.
 
